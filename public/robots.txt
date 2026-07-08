@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://afs-fleet-ethiopia.netlify.app/sitemap.xml
