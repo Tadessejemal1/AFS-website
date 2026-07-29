@@ -2664,6 +2664,17 @@ img, video{ max-width:100%; height:auto; }
 .di-voices:hover .di-voices-track{ animation-play-state:paused; }
 .di-voices-group{ display:flex; flex-shrink:0; }
 @media (prefers-reduced-motion: reduce){ .di-voices-track{ animation:none; } }
+@media(max-width:768px){
+  .di-voices-marquee{
+    overflow-x:auto; overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    -webkit-mask-image:none; mask-image:none;
+    padding-bottom:8px;
+  }
+  .di-voices-track{ animation:none !important; width:max-content; }
+  .di-voices-group[aria-hidden="true"]{ display:none; }
+}
 .di-voice{
   position:relative; width:384px; flex-shrink:0; margin:0 14px;
   background:var(--di-paper); border:1px solid var(--di-hair);
