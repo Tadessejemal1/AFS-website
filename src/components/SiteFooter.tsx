@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useSite } from "@/lib/site-context";
+import { SiteContactLinks } from "@/components/SiteContactLinks";
 import afsLogo from "@/assets/afs-logo.png";
 
 function Icon({ name }: { name: "facebook" | "x" | "instagram" | "youtube" | "linkedin" }) {
@@ -52,6 +53,7 @@ export function SiteFooter() {
               <span>AFS International</span>
             </div>
             <p className="foot-desc">{t("foot.desc")}</p>
+            <SiteContactLinks variant="footer" />
             <div className="foot-social" aria-label="Social media">
               <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Icon name="facebook" /></a>
               <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><Icon name="x" /></a>
@@ -67,6 +69,7 @@ export function SiteFooter() {
               <li><Link to="/about">{t("foot.link.about")}</Link></li>
               <li><Link to="/sustainability">{t("foot.link.sustainability")}</Link></li>
               <li><Link to="/clients">{t("foot.link.clients")}</Link></li>
+              <li><Link to="/documents">{t("foot.link.documents")}</Link></li>
             </ul>
           </div>
 
@@ -74,8 +77,9 @@ export function SiteFooter() {
             <h5>Experience AFS</h5>
             <ul>
               <li><Link to="/facilities">Workshops & Facilities</Link></li>
-              <li><Link to="/industries">Industries Served</Link></li>
+              <li><Link to="/clients">Industries Served</Link></li>
               <li><Link to="/clients">Client Stories</Link></li>
+              <li><Link to="/documents">Official Letters</Link></li>
             </ul>
           </div>
 

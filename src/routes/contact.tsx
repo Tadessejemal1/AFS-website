@@ -3,6 +3,9 @@ import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { useSite } from "@/lib/site-context";
 import { InspectionScheduler, type SchedulerValue } from "@/components/InspectionScheduler";
+import { sendLeadEmail } from "@/lib/email";
+import { SITE_EMAIL } from "@/lib/site-contact";
+import { SiteContactLinks } from "@/components/SiteContactLinks";
 
 
 export const Route = createFileRoute("/contact")({
@@ -40,7 +43,7 @@ type Errors = Partial<Record<keyof z.infer<typeof schema>, string>>;
 function ContactPage() {
   const { t } = useSite();
   const [errors, setErrors] = useState<Errors & { slot?: string }>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [refCode, setRefCode] = useState("");
   const [firstName, setFirstName] = useState("");
   const [slot, setSlot] = useState<SchedulerValue | null>(null);
@@ -67,18 +70,32 @@ function ContactPage() {
       }
     }
     if (!slot) next.slot = "Please select a preferred date and time";
-    if (Object.keys(next).length) {
+    if (Object.keys(next).length || !result.success) {
       setErrors(next);
       return;
     }
     setErrors({});
     setStatus("submitting");
-    await new Promise((r) => setTimeout(r, 900));
     const code = `AFS-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
-    setRefCode(code);
-    setFirstName((result.data?.name ?? "").split(" ")[0] ?? "");
-    setConfirmedSlot(slot);
-    setStatus("success");
+    try {
+      await sendLeadEmail(`Inspection Request ${code} — AFS International`, {
+        Reference: code,
+        "Full name": result.data.name,
+        Organization: result.data.org,
+        Email: result.data.email,
+        Phone: result.data.phone ?? "",
+        Service: result.data.service,
+        "Preferred slot": slot?.displayLocal ?? "",
+        "Slot (facility time)": slot?.displayBusiness ?? "",
+        Message: result.data.msg ?? "",
+      });
+      setRefCode(code);
+      setFirstName((result.data?.name ?? "").split(" ")[0] ?? "");
+      setConfirmedSlot(slot);
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
   };
 
 
@@ -114,13 +131,9 @@ function ContactPage() {
                 <span className="ikey">{t("con.info.location")}</span>
                 <span className="ival">{t("con.info.locationV")}</span>
               </li>
-              <li>
-                <span className="ikey">{t("con.info.phone")}</span>
-                <a className="ival ilink" href="tel:+251110000000">+251 11 XXX XXXX</a>
-              </li>
-              <li>
-                <span className="ikey">{t("con.info.email")}</span>
-                <a className="ival ilink" href="mailto:info@afsinternational.et">info@afsinternational.et</a>
+              <li className="info-list-contact">
+                <span className="ikey">{t("con.info.reach")}</span>
+                <SiteContactLinks variant="contact" />
               </li>
               <li>
                 <span className="ikey">{t("con.info.hours")}</span>
@@ -131,20 +144,21 @@ function ContactPage() {
             <div className="map-block premium">
               <iframe
                 title="AFS International — Gotera, Nefas Silk Lafto, Addis Ababa"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=38.7540%2C8.9770%2C38.7720%2C8.9930&layer=mapnik&marker=8.9860%2C38.7620"
+                src="https://www.google.com/maps?q=Gotera%2C%20Nefas%20Silk%20Lafto%2C%20Addis%20Ababa&z=15&output=embed"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
                 className="map-frame"
               />
               <div className="map-overlay" aria-hidden />
               <span className="map-cap">Gotera · Nefas Silk Lafto · Addis Ababa</span>
               <a
                 className="map-open"
-                href="https://www.openstreetmap.org/?mlat=8.9860&mlon=38.7620#map=15/8.9860/38.7620"
+                href="https://www.google.com/maps/search/?api=1&query=Gotera%2C%20Nefas%20Silk%20Lafto%2C%20Addis%20Ababa"
                 target="_blank"
                 rel="noreferrer"
               >
-                Open map ↗
+                Open in Google Maps ↗
               </a>
             </div>
 
@@ -235,6 +249,13 @@ function ContactPage() {
                 <button type="submit" className="btn dark solid" disabled={status === "submitting"}>
                   {status === "submitting" ? "Sending…" : t("con.form.submit")}
                 </button>
+
+                {status === "error" && (
+                  <p className="demo-fine err" role="alert">
+                    Something went wrong sending your request. Please email us directly at
+                    {" "}{SITE_EMAIL}.
+                  </p>
+                )}
 
                 <p className="demo-fine">Your information stays private. We reply within one business day.</p>
               </form>

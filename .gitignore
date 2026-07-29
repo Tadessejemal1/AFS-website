@@ -11,6 +11,11 @@ node_modules
 dist
 dist-ssr
 .output
+
+# Env files (keep .env.example tracked)
+.env
+.env.*
+!.env.example
 .vinxi
 .tanstack/**
 .nitro

@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
+import { sendLeadEmail } from "@/lib/email";
+import { SITE_EMAIL } from "@/lib/site-contact";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your full name").max(100),
@@ -15,7 +17,7 @@ const FLEET_OPTIONS = ["1–10", "11–50", "51–200", "200+"];
 
 export default function RequestDemo() {
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [confirmedName, setConfirmedName] = useState("");
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -40,9 +42,19 @@ export default function RequestDemo() {
     }
     setErrors({});
     setStatus("submitting");
-    await new Promise((r) => setTimeout(r, 900));
-    setConfirmedName(result.data.name.split(" ")[0] ?? result.data.name);
-    setStatus("success");
+    try {
+      await sendLeadEmail("New Demo Request — AFS International", {
+        "Full name": result.data.name,
+        "Work email": result.data.email,
+        "Company / Organization": result.data.company,
+        "Fleet size": result.data.fleet,
+        "What they'd like to see": result.data.message ?? "",
+      });
+      setConfirmedName(result.data.name.split(" ")[0] ?? result.data.name);
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -125,6 +137,12 @@ export default function RequestDemo() {
               <button type="submit" className="btn dark solid" disabled={status === "submitting"}>
                 {status === "submitting" ? "Sending…" : "Request Demo"}
               </button>
+              {status === "error" && (
+                <p className="demo-fine err" role="alert">
+                  Something went wrong sending your request. Please email us directly at
+                  {" "}{SITE_EMAIL}.
+                </p>
+              )}
               <p className="demo-fine">We reply within one business day. Your information stays private.</p>
             </form>
           )}
