@@ -6,10 +6,10 @@ const ROUTES = [
   "/",
   "/about",
   "/services",
-  "/industries",
   "/facilities",
   "/sustainability",
   "/clients",
+  "/documents",
   "/contact",
 ];
 
