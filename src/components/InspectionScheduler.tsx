@@ -1,96 +1,47 @@
-import { useMemo, useState, useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const BUSINESS_TZ = "Africa/Addis_Ababa";
-const SLOT_START_HOUR = 9;
-const SLOT_END_HOUR = 17;
-const SLOT_MINUTES = 30;
 
-const COMMON_TZS = [
-  "Africa/Addis_Ababa",
-  "Africa/Nairobi",
-  "Africa/Cairo",
-  "Europe/London",
-  "Europe/Paris",
-  "Europe/Berlin",
-  "Asia/Dubai",
-  "Asia/Riyadh",
-  "Asia/Kolkata",
-  "Asia/Singapore",
-  "Asia/Shanghai",
-  "Asia/Tokyo",
-  "America/New_York",
-  "America/Chicago",
-  "America/Los_Angeles",
-  "UTC",
-];
-
-type SlotDate = { key: string; date: Date; label: string; sub: string };
-
-function pad(n: number) { return String(n).padStart(2, "0"); }
-
-// Next 14 weekdays starting tomorrow (business days only)
-function generateDates(): SlotDate[] {
-  const out: SlotDate[] = [];
-  const now = new Date();
-  const cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-  while (out.length < 14) {
-    const day = cursor.getDay();
-    if (day !== 0 && day !== 6) {
-      const key = `${cursor.getFullYear()}-${pad(cursor.getMonth() + 1)}-${pad(cursor.getDate())}`;
-      out.push({
-        key,
-        date: new Date(cursor),
-        label: cursor.toLocaleDateString(undefined, { weekday: "short", day: "2-digit" }),
-        sub: cursor.toLocaleDateString(undefined, { month: "short" }),
-      });
-    }
-    cursor.setDate(cursor.getDate() + 1);
-  }
-  return out;
+function pad(n: number) {
+  return String(n).padStart(2, "0");
 }
 
-// Deterministic "booked" state per date+slot so slots look realistic without a backend
-function seededBooked(dateKey: string, slotIdx: number): boolean {
-  let h = 0;
-  const s = `${dateKey}#${slotIdx}`;
-  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
-  return Math.abs(h) % 7 === 0;
+function tomorrowIsoDate(): string {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-// Build slots as absolute instants at Addis Ababa business hours.
-// Addis Ababa has no DST and is fixed UTC+3, so we can build the instant directly.
-function slotsForDate(d: Date): { iso: string; localHHmm: string; idx: number }[] {
-  const y = d.getFullYear();
-  const m = d.getMonth();
-  const day = d.getDate();
-  const slots: { iso: string; localHHmm: string; idx: number }[] = [];
-  let idx = 0;
-  for (let h = SLOT_START_HOUR; h < SLOT_END_HOUR; h++) {
-    for (let mm = 0; mm < 60; mm += SLOT_MINUTES) {
-      // Business local time -> UTC by subtracting +03:00
-      const utc = Date.UTC(y, m, day, h - 3, mm, 0);
-      slots.push({
-        iso: new Date(utc).toISOString(),
-        localHHmm: `${pad(h)}:${pad(mm)}`,
-        idx: idx++,
-      });
-    }
-  }
-  return slots;
-}
-
-function fmtInTZ(iso: string, tz: string) {
+function fmtLong(iso: string, tz: string) {
   return new Intl.DateTimeFormat(undefined, {
-    hour: "2-digit", minute: "2-digit", hour12: false, timeZone: tz,
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: tz,
+    timeZoneName: "short",
   }).format(new Date(iso));
 }
 
-function fmtLongInTZ(iso: string, tz: string) {
-  return new Intl.DateTimeFormat(undefined, {
-    weekday: "long", month: "long", day: "numeric",
-    hour: "2-digit", minute: "2-digit", hour12: false,
-    timeZone: tz, timeZoneName: "short",
-  }).format(new Date(iso));
+function toSlotIso(date: string, time: string): string | null {
+  if (!date || !time) return null;
+  const [y, m, d] = date.split("-").map(Number);
+  const [hh, mm] = time.split(":").map(Number);
+  if ([y, m, d, hh, mm].some((n) => Number.isNaN(n))) return null;
+  return new Date(Date.UTC(y, m - 1, d, hh - 3, mm, 0)).toISOString();
+}
+
+function buildValue(date: string, time: string, timezone: string): SchedulerValue | null {
+  const slotIso = toSlotIso(date, time);
+  if (!slotIso) return null;
+  return {
+    slotIso,
+    timezone,
+    displayLocal: fmtLong(slotIso, timezone),
+    displayBusiness: fmtLong(slotIso, BUSINESS_TZ),
+  };
 }
 
 export type SchedulerValue = {
@@ -101,125 +52,86 @@ export type SchedulerValue = {
 };
 
 export function InspectionScheduler({
-  value, onChange, error,
+  value,
+  onChange,
+  error,
 }: {
   value: SchedulerValue | null;
   onChange: (v: SchedulerValue | null) => void;
   error?: string;
 }) {
-  const dates = useMemo(generateDates, []);
-  const [activeKey, setActiveKey] = useState<string>(dates[0].key);
-  const [tz, setTz] = useState<string>(BUSINESS_TZ);
+  const minDate = useMemo(() => tomorrowIsoDate(), []);
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
+  const [timezone, setTimezone] = useState(BUSINESS_TZ);
 
   useEffect(() => {
     try {
       const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (detected) setTz(detected);
-    } catch { /* noop */ }
+      if (detected) setTimezone(detected);
+    } catch {
+      /* noop */
+    }
   }, []);
 
-  const activeDate = dates.find((d) => d.key === activeKey) ?? dates[0];
-  const slots = useMemo(() => slotsForDate(activeDate.date), [activeDate]);
+  useEffect(() => {
+    if (!date || !time) return;
+    onChange(buildValue(date, time, timezone));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timezone]);
 
-  const tzOptions = useMemo(() => {
-    const set = new Set(COMMON_TZS);
-    set.add(tz);
-    return Array.from(set).sort();
-  }, [tz]);
-
-  const select = (iso: string) => {
-    onChange({
-      slotIso: iso,
-      timezone: tz,
-      displayLocal: fmtLongInTZ(iso, tz),
-      displayBusiness: fmtLongInTZ(iso, BUSINESS_TZ),
-    });
+  const handleDateChange = (nextDate: string) => {
+    setDate(nextDate);
+    onChange(buildValue(nextDate, time, timezone));
   };
 
-  // Reformat existing selection if tz changes
-  useEffect(() => {
-    if (value) {
-      onChange({
-        slotIso: value.slotIso,
-        timezone: tz,
-        displayLocal: fmtLongInTZ(value.slotIso, tz),
-        displayBusiness: fmtLongInTZ(value.slotIso, BUSINESS_TZ),
-      });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tz]);
+  const handleTimeChange = (nextTime: string) => {
+    setTime(nextTime);
+    onChange(buildValue(date, nextTime, timezone));
+  };
 
   return (
     <div className={`scheduler${error ? " has-err" : ""}`}>
-      <div className="sched-head">
-        <div>
-          <span className="sched-label">Preferred Date &amp; Time</span>
-          <p className="sched-sub">
-            Slots shown in <b>{tz.replace(/_/g, " ")}</b> · business hours 09:00–17:00 EAT
-          </p>
-        </div>
-        <div className="sched-tz">
-          <label htmlFor="sched-tz-select">Timezone</label>
-          <select
-            id="sched-tz-select"
-            value={tz}
-            onChange={(e) => setTz(e.target.value)}
-          >
-            {tzOptions.map((z) => (
-              <option key={z} value={z}>{z.replace(/_/g, " ")}</option>
-            ))}
-          </select>
-        </div>
-      </div>
+      <span className="sched-label">Preferred Date &amp; Time</span>
+      <p className="sched-sub">Choose a weekday visit during business hours (09:00–17:00 EAT).</p>
 
-      <div className="sched-dates" role="tablist" aria-label="Select date">
-        {dates.map((d) => (
-          <button
-            key={d.key}
-            type="button"
-            role="tab"
-            aria-selected={d.key === activeKey}
-            className={`sched-date${d.key === activeKey ? " active" : ""}`}
-            onClick={() => setActiveKey(d.key)}
-          >
-            <span className="sd-day">{d.label.split(" ")[0]}</span>
-            <span className="sd-num">{d.label.split(" ")[1]}</span>
-            <span className="sd-mon">{d.sub}</span>
-          </button>
-        ))}
-      </div>
-
-      <div className="sched-slots" role="listbox" aria-label="Available times">
-        {slots.map((s) => {
-          const booked = seededBooked(activeKey, s.idx);
-          const selected = value?.slotIso === s.iso;
-          const local = fmtInTZ(s.iso, tz);
-          const business = s.localHHmm;
-          return (
-            <button
-              key={s.iso}
-              type="button"
-              role="option"
-              aria-selected={selected}
-              disabled={booked}
-              className={`sched-slot${selected ? " selected" : ""}${booked ? " booked" : ""}`}
-              onClick={() => select(s.iso)}
-              title={booked ? "Unavailable" : `${local} local · ${business} EAT`}
-            >
-              <span className="ss-local">{local}</span>
-              {tz !== BUSINESS_TZ && <span className="ss-biz">{business} EAT</span>}
-              {booked && <span className="ss-tag">Booked</span>}
-            </button>
-          );
-        })}
+      <div className="sched-fields">
+        <div className="sched-field">
+          <label htmlFor="sched-date">Date</label>
+          <input
+            id="sched-date"
+            name="preferredDate"
+            type="date"
+            min={minDate}
+            value={date}
+            onChange={(e) => handleDateChange(e.target.value)}
+            required
+          />
+        </div>
+        <div className="sched-field">
+          <label htmlFor="sched-time">Time</label>
+          <input
+            id="sched-time"
+            name="preferredTime"
+            type="time"
+            min="09:00"
+            max="17:00"
+            step={1800}
+            value={time}
+            onChange={(e) => handleTimeChange(e.target.value)}
+            required
+          />
+        </div>
       </div>
 
       {value && (
         <div className="sched-selected" aria-live="polite">
-          <span className="sched-check" aria-hidden>✓</span>
+          <span className="sched-check" aria-hidden>
+            ✓
+          </span>
           <div>
             <b>{value.displayLocal}</b>
-            {tz !== BUSINESS_TZ && <em>({value.displayBusiness} at our facility)</em>}
+            {timezone !== BUSINESS_TZ && <em>({value.displayBusiness} at our facility)</em>}
           </div>
         </div>
       )}
