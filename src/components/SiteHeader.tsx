@@ -10,6 +10,7 @@ const NAV = [
   { to: "/facilities", key: "nav.facilities" },
   { to: "/sustainability", key: "nav.sustainability" },
   { to: "/clients", key: "nav.clients" },
+  { to: "/documents", key: "nav.documents" },
   { to: "/contact", key: "nav.contact" },
 ] as const;
 

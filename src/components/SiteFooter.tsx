@@ -69,7 +69,7 @@ export function SiteFooter() {
               <li><Link to="/about">{t("foot.link.about")}</Link></li>
               <li><Link to="/sustainability">{t("foot.link.sustainability")}</Link></li>
               <li><Link to="/clients">{t("foot.link.clients")}</Link></li>
-              <li><Link to="/documents">{t("foot.link.documents")}</Link></li>
+              <li><Link to="/documents">{t("nav.documents")}</Link></li>
             </ul>
           </div>
 
@@ -79,7 +79,7 @@ export function SiteFooter() {
               <li><Link to="/facilities">Workshops & Facilities</Link></li>
               <li><Link to="/clients">Industries Served</Link></li>
               <li><Link to="/clients">Client Stories</Link></li>
-              <li><Link to="/documents">Official Letters</Link></li>
+              <li><Link to="/documents">{t("nav.documents")}</Link></li>
             </ul>
           </div>
 

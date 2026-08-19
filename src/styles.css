@@ -110,7 +110,7 @@ h1 b,h2 b,h3 b,h4 b{font-style:italic; font-weight:400; color:var(--blue);}
 .navlinks a{
   background:none; border:none; font-family:'Work Sans', system-ui, sans-serif; font-size:13px; font-weight:500;
   color:rgba(255,255,255,0.6); padding:14px 14px; cursor:pointer; letter-spacing:.02em;
-  position:relative; transition:color .3s ease; display:inline-block;
+  position:relative; transition:color .3s ease; display:inline-block; white-space:nowrap;
 }
 .navlinks a.active{color:#FFFFFF;}
 .navlinks a.active::after{
