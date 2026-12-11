@@ -3977,3 +3977,24 @@ html{scroll-behavior:smooth;}
   .di-reel img{animation:none;} .di-reel img:first-child{opacity:1;}
 }
 .fac-video video{object-fit:cover;}
+
+/* ---- Marquees on phones ----
+   1) Touch screens keep :hover "stuck" after a tap, which paused the
+      carousels for good. Only pause on hover for real mouse pointers.
+   2) With "reduce motion" (often switched on by battery saver) the
+      carousels used to freeze with most items off-screen. Now they
+      become a finger-swipeable row instead. */
+@media (hover: none){
+  .di-trusted:hover .di-trusted-track,
+  .di-brands:hover .di-brands-track,
+  .di-voices:hover .di-voices-track{ animation-play-state:running; }
+}
+@media (prefers-reduced-motion: reduce){
+  .di-trusted-marquee, .di-brands-marquee, .di-voices-marquee{
+    overflow-x:auto; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity;
+    -webkit-mask-image:none; mask-image:none; scrollbar-width:none;
+  }
+  .di-trusted-marquee::-webkit-scrollbar, .di-brands-marquee::-webkit-scrollbar, .di-voices-marquee::-webkit-scrollbar{ display:none; }
+  .di-trusted-group[aria-hidden="true"], .di-brands-group[aria-hidden="true"], .di-voices-group[aria-hidden="true"]{ display:none; }
+  .di-trusted-group > *, .di-brands-group > *, .di-voices-group > *{ scroll-snap-align:start; }
+}
