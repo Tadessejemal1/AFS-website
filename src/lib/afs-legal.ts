@@ -61,8 +61,7 @@ export const AWARD_DOCUMENTS: LegalDocument[] = [
     title: "Addis Ababa City Administration Certificate",
     issuer: "Addis Ababa City Administration",
     date: "2008 E.C.",
-    summary:
-      "Official recognition certificate issued to AFS by Addis Ababa City Administration.",
+    summary: "Official recognition certificate issued to AFS by Addis Ababa City Administration.",
     document: "/awards/addis-ababa-city-administration.jpg",
   },
   {

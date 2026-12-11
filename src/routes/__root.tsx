@@ -11,9 +11,10 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { getSiteUrl } from "../lib/site-url";
+import { SITE_ORIGIN, organizationSchema } from "../lib/seo";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
+import { MobileActionBar } from "../components/MobileActionBar";
 import { SiteProvider } from "../lib/site-context";
 import { useReveal } from "../lib/use-reveal";
 
@@ -78,13 +79,11 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => {
-    const siteUrl = getSiteUrl();
-    return {
+  head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#0B0D12" },
+      { name: "theme-color", content: "#0F1B3D" },
       { title: "AFS International — Automotive Fleet Services" },
       {
         name: "description",
@@ -98,25 +97,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Ethiopia's premier fleet management, vehicle maintenance, and EV service provider since 1999.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: siteUrl },
-      { property: "og:image", content: `${siteUrl}/og-cover.jpg` },
+      { property: "og:image", content: `${SITE_ORIGIN}/og-cover.jpg` },
       { property: "og:site_name", content: "AFS International" },
+      { property: "og:locale", content: "en_US" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: `${siteUrl}/og-cover.jpg` },
+      { name: "twitter:image", content: `${SITE_ORIGIN}/og-cover.jpg` },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-      { rel: "canonical", href: siteUrl },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap",
       },
     ],
-  };
-  },
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(organizationSchema) }],
+  }),
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -151,6 +151,7 @@ function RootComponent() {
           </div>
         </main>
         <SiteFooter />
+        <MobileActionBar />
       </SiteProvider>
     </QueryClientProvider>
   );

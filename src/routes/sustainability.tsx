@@ -1,16 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { PageHero } from "@/components/PageHero";
+import { pageHead } from "@/lib/seo";
 import { media } from "@/lib/afs-media";
 import { useSite } from "@/lib/site-context";
 
 export const Route = createFileRoute("/sustainability")({
-  head: () => ({
-    meta: [
-      { title: "Sustainability — AFS International" },
-      { name: "description", content: "HSE policy, environmental protection, waste management, EV readiness." },
-      { property: "og:title", content: "Sustainability — AFS International" },
-      { property: "og:description", content: "Safe operations. Sustainable growth." },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/sustainability",
+      title: "Health, Safety & Sustainability — AFS International",
+      description:
+        "AFS International's HSE policy, environmental protection, waste management and EV readiness across every fleet service job.",
+      crumb: "Sustainability",
+    }),
   component: SustainabilityPage,
 });
 
@@ -28,12 +30,13 @@ function SustainabilityPage() {
   const { t } = useSite();
   return (
     <>
-      <section className="page-hero">
-        <div className="wrap hero-content">
-          <div className="label">{t("sus.hero.label")}</div>
-          <h1>{t("sus.hero.h1a")} <b>{t("sus.hero.h1b")}</b></h1>
-        </div>
-      </section>
+      <PageHero
+        label={t("sus.hero.label")}
+        title={t("sus.hero.h1a")}
+        accent={t("sus.hero.h1b")}
+        lead={t("sus.hero.lead")}
+        image={media.safetyLifting}
+      />
       <section className="section">
         <div className="wrap">
           <div className="row-list">
@@ -52,7 +55,9 @@ function SustainabilityPage() {
         <div className="wrap">
           <div className="svc-head">
             <span className="label blue">{t("sus.gallery.label")}</span>
-            <h2>{t("sus.gallery.h2a")} <b>{t("sus.gallery.h2b")}</b></h2>
+            <h2>
+              {t("sus.gallery.h2a")} <b>{t("sus.gallery.h2b")}</b>
+            </h2>
           </div>
           <div className="fac-rooms-grid">
             {HSE.map((h) => (

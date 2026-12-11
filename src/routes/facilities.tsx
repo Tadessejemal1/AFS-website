@@ -1,32 +1,34 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { media, videos } from "@/lib/afs-media";
+import { PageHero } from "@/components/PageHero";
+import { pageHead } from "@/lib/seo";
+import { media, photos, videos } from "@/lib/afs-media";
 import { useSite } from "@/lib/site-context";
 
 export const Route = createFileRoute("/facilities")({
-  head: () => ({
-    meta: [
-      { title: "Facilities — AFS International" },
-      { name: "description", content: "3,000+ m² of engineered service capacity in Gotera, Addis Ababa." },
-      { property: "og:title", content: "Facilities — AFS International" },
-      { property: "og:description", content: "Workshop facility and key equipment inventory." },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/facilities",
+      title: "Workshop & Facilities in Addis Ababa — AFS International",
+      description:
+        "Tour AFS International's 3,000+ m² workshop in Gotera, Addis Ababa: service bays, paint booth, electrical, engine and EV rooms, and key equipment.",
+      crumb: "Facilities",
+    }),
   component: FacilitiesPage,
 });
 
 const facImgs = [
   { src: media.serviceCenter, cap: "Service center — Addis Ababa" },
-  { src: media.liftService, cap: "Fleet servicing bay" },
-  { src: media.area, cap: "Main workshop floor" },
-  { src: media.toolBench, cap: "Tooling & inspection benches" },
-  { src: media.compressor, cap: "Air compressor systems" },
-  { src: media.pit, cap: "Vehicle inspection pit" },
+  { src: photos.facServiceBays, cap: "Multi-bay service line" },
+  { src: photos.facPaintBooth, cap: "Automotive paint booth" },
+  { src: photos.facWashBay, cap: "Car wash & detailing" },
+  { src: photos.facRepairBay, cap: "Repair service bay & inspection pit" },
+  { src: photos.facVehicleLift, cap: "Two-post vehicle lift" },
 ];
 const ROOMS = [
-  { src: media.toolsRoom, key: "tools" },
-  { src: media.spareParts, key: "spare" },
+  { src: photos.roomTools, key: "tools" },
+  { src: photos.roomSpare, key: "spare" },
   { src: media.electricRoom, key: "electric" },
-  { src: media.engineRoom, key: "engine" },
+  { src: photos.roomEngine, key: "engine" },
 ] as const;
 const EQ = ["01", "02", "03", "04", "05"] as const;
 
@@ -34,17 +36,19 @@ function FacilitiesPage() {
   const { t } = useSite();
   return (
     <>
-      <section className="page-hero">
-        <div className="wrap hero-content">
-          <div className="label">{t("fac.hero.label")}</div>
-          <h1>{t("fac.hero.h1a")} <b>{t("fac.hero.h1b")}</b></h1>
-          <p className="lead">{t("fac.hero.lead")}</p>
-        </div>
-      </section>
+      <PageHero
+        label={t("fac.hero.label")}
+        title={t("fac.hero.h1a")}
+        accent={t("fac.hero.h1b")}
+        lead={t("fac.hero.lead")}
+        image={photos.heroFacilities}
+      />
 
       <section className="section off">
         <div className="wrap">
-          <h2 style={{ fontSize: "clamp(28px,3vw,42px)", marginBottom: 40 }}>{t("fac.show.h2a")} <b>{t("fac.show.h2b")}</b></h2>
+          <h2 style={{ fontSize: "clamp(28px,3vw,42px)", marginBottom: 40 }}>
+            {t("fac.show.h2a")} <b>{t("fac.show.h2b")}</b>
+          </h2>
           <div className="fac-grid">
             {facImgs.map((f, i) => (
               <div key={i} className="fac-img">
@@ -60,7 +64,9 @@ function FacilitiesPage() {
         <div className="wrap">
           <div className="svc-head">
             <span className="label blue">{t("fac.rooms.label")}</span>
-            <h2>{t("fac.rooms.h2a")} <b>{t("fac.rooms.h2b")}</b></h2>
+            <h2>
+              {t("fac.rooms.h2a")} <b>{t("fac.rooms.h2b")}</b>
+            </h2>
             <p>{t("fac.rooms.p")}</p>
           </div>
           <div className="fac-rooms-grid">
@@ -78,7 +84,9 @@ function FacilitiesPage() {
         <div className="wrap">
           <div className="svc-head">
             <span className="label blue">{t("fac.video.label")}</span>
-            <h2>{t("fac.video.h2a")} <b>{t("fac.video.h2b")}</b></h2>
+            <h2>
+              {t("fac.video.h2a")} <b>{t("fac.video.h2b")}</b>
+            </h2>
             <p>{t("fac.video.p")}</p>
           </div>
           <div className="fac-video-grid">
@@ -101,7 +109,9 @@ function FacilitiesPage() {
 
       <section className="section">
         <div className="wrap">
-          <h2 style={{ fontSize: "clamp(28px,3vw,42px)", marginBottom: 40 }}>{t("fac.eq.h2a")} <b>{t("fac.eq.h2b")}</b></h2>
+          <h2 style={{ fontSize: "clamp(28px,3vw,42px)", marginBottom: 40 }}>
+            {t("fac.eq.h2a")} <b>{t("fac.eq.h2b")}</b>
+          </h2>
           <div className="row-list">
             {EQ.map((n) => (
               <div key={n} className="row-item">

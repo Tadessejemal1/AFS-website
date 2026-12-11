@@ -1,34 +1,54 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { img } from "@/lib/afs-images";
-import { media } from "@/lib/afs-media";
+import { media, photos } from "@/lib/afs-media";
 import { TRUSTED_LOGOS, SERVICE_BRANDS } from "@/lib/afs-logos";
 import { TESTIMONIALS } from "@/lib/afs-testimonials";
 import { useSite } from "@/lib/site-context";
-import RequestDemo from "@/components/RequestDemo";
+import { SITE_EMAIL, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from "@/lib/site-contact";
+import type { CSSProperties } from "react";
+import { CountUp, useScrollFx } from "@/components/home/motion";
+import { Icon } from "@/components/home/icons";
+
+const delay = (i: number, step = 80) => ({ "--fx-d": `${i * step}ms` }) as CSSProperties;
+
+// Real AFS photos for each service line, in the same order as home.svc.01–08.
+const SERVICE_IMAGES = [
+  photos.preventive,
+  photos.repairs,
+  photos.engine,
+  photos.diagnostics,
+  img.ev,
+  photos.bodyPaint,
+  photos.spareParts,
+  media.area,
+];
+
+const WHY_ICONS = ["award", "layers", "users", "shield", "tool", "heart", "leaf", "pin"];
+const PROCESS = [
+  { n: "1", icon: "calendar" },
+  { n: "2", icon: "search" },
+  { n: "3", icon: "check" },
+  { n: "4", icon: "truck" },
+];
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "AFS International — Automotive Fleet Services" },
-      {
-        name: "description",
-        content:
-          "Ethiopia's premier fleet management, vehicle maintenance, and EV service provider. Trusted by UN, NGO, government and private-sector fleets since 1999.",
-      },
-      { property: "og:title", content: "AFS International — Automotive Fleet Services" },
-      {
-        property: "og:description",
-        content:
-          "Fleet management, maintenance, and EV services for diplomatic, NGO, and government fleets in Ethiopia.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/",
+      title: "AFS International — Fleet Maintenance & Management in Ethiopia",
+      description:
+        "Ethiopia's trusted fleet management, vehicle maintenance, repair and EV service provider. Serving UN, NGO, embassy, government and private-sector fleets since 1999.",
+    }),
   component: HomePage,
 });
 
 function HomePage() {
   const { t } = useSite();
-  const whyItems = t("services.why.items").split("|").map((s) => s.split("::"));
+  const whyItems = t("services.why.items")
+    .split("|")
+    .map((s) => s.split("::"));
+  useScrollFx();
   return (
     <div className="di-home">
       {/* ============ Hero — polished Navy Trust direction ============ */}
@@ -55,74 +75,75 @@ function HomePage() {
 
           <div className="di-hero-ctas">
             <Link to="/contact" className="di-btn di-btn-solid">
-              {t("home.hero.ctaRequest")}
+              {t("nav.cta")}
             </Link>
             <Link to="/services" className="di-btn di-btn-ghost">
               {t("home.hero.ctaExplore")}
             </Link>
           </div>
         </div>
-      </section>
 
-
-      {/* ============ Magazine article grid ============ */}
-      <section className="di-mag">
-        <div className="di-mag-inner">
-          {/* Featured story */}
-          <article className="di-feature">
-            <div className="di-feature-img">
-              <img src={media.liftService} alt="AFS workshop" />
-              <span className="di-feature-tag">Analysis</span>
-            </div>
-            <div className="di-feature-body">
-              <h2 className="di-feature-title">
-                Scaling logistics infrastructure for the next decade of diplomatic growth
-              </h2>
-              <p className="di-feature-lead">
-                As Addis Ababa continues to grow as a global diplomatic hub, the demand for
-                secure, high-uptime fleet and facility management has reached an all-time high.
-                AFS is leading the transition to IoT-enabled oversight.
-              </p>
-              <div className="di-feature-meta">
-                <div className="di-avatar">AF</div>
-                <div>
-                  <div className="di-meta-name">AFS Strategic Unit</div>
-                  <div className="di-meta-sub">Oct 24, 2025 · 8 min read</div>
-                </div>
+        <aside className="di-hero-panel" aria-label={t("home.panel.trusted")}>
+          {(
+            [
+              ["calendar", "since"],
+              ["layers", "space"],
+              ["clock", "support"],
+            ] as const
+          ).map(([icon, k]) => (
+            <div className="hp-row" key={k}>
+              <span className="hp-ico">
+                <Icon name={icon} size={20} />
+              </span>
+              <div>
+                <strong>{t(`home.panel.${k}.t`)}</strong>
+                <span>{t(`home.panel.${k}.d`)}</span>
               </div>
             </div>
-          </article>
+          ))}
+          <div className="hp-trust">
+            <span className="hp-trust-label">{t("home.panel.trusted")}</span>
+            <div className="hp-logos">
+              {TRUSTED_LOGOS.slice(0, 4).map((p) => (
+                <span className="hp-logo" key={p.name} title={p.name}>
+                  <img src={p.logo} alt={p.name} />
+                </span>
+              ))}
+            </div>
+          </div>
+        </aside>
 
-          {/* Sidebar stories */}
-          <aside className="di-sidebar">
-            <Link to="/services" className="di-side-story">
-              <div className="di-side-tag">Tech Insight</div>
-              <h3 className="di-side-title">
-                How telematics is reducing NGO operating costs by 22%
-              </h3>
-              <div className="di-side-rule" />
-            </Link>
+        <a href="#stats" className="di-hero-scroll" aria-label={t("home.scroll")}>
+          <span className="di-hero-mouse" aria-hidden />
+          {t("home.scroll")}
+        </a>
+      </section>
 
-            <Link to="/sustainability" className="di-side-story">
-              <div className="di-side-tag">Energy</div>
-              <h3 className="di-side-title">
-                The shift to solar: powering remote missions off-grid
-              </h3>
-              <div className="di-side-rule" />
-            </Link>
-
-            <Link to="/services" className="di-side-story">
-              <div className="di-side-tag">Security</div>
-              <h3 className="di-side-title">
-                Standardizing protocol for international diplomatic quarters
-              </h3>
-              <div className="di-side-rule" />
-            </Link>
-
-            <Link to="/services" className="di-more">
-              More stories
-            </Link>
-          </aside>
+      {/* ============ Stats strip ============ */}
+      <section className="di-stats" id="stats">
+        <div className="di-stats-inner">
+          <div className="di-stat">
+            <div className="di-stat-num">
+              <CountUp end={25} suffix="+" />
+            </div>
+            <div className="di-stat-label">{t("home.kpi.years")}</div>
+          </div>
+          <div className="di-stat">
+            <div className="di-stat-num">
+              <CountUp end={3000} suffix="+ m²" />
+            </div>
+            <div className="di-stat-label">{t("home.kpi.facility")}</div>
+          </div>
+          <div className="di-stat">
+            <div className="di-stat-num">
+              <CountUp end={1000} suffix="+" />
+            </div>
+            <div className="di-stat-label">{t("home.kpi.vehicles")}</div>
+          </div>
+          <div className="di-stat">
+            <div className="di-stat-num">24/7</div>
+            <div className="di-stat-label">{t("home.kpi.support")}</div>
+          </div>
         </div>
       </section>
 
@@ -158,22 +179,125 @@ function HomePage() {
         <div className="di-sol-head">
           <div className="di-eyebrow di-eyebrow-dark">
             <span className="di-eyebrow-rule" />
-            <span>Capabilities</span>
+            <span>{t("home.services.label")}</span>
           </div>
           <h2 className="di-sol-h2">
-            {t("home.services.h2a")} {t("home.services.h2b")}
+            {t("home.services.h2a")} <b>{t("home.services.h2b")}</b>
           </h2>
+          <p className="di-sol-lead">{t("home.services.p")}</p>
         </div>
         <div className="di-sol-grid">
-          {(["01", "02", "03", "04", "05", "06"] as const).map((n) => (
-            <Link key={n} to="/services" className="di-sol-tile">
-              <span className="di-sol-num">{n}</span>
-              <h4 className="di-sol-title">{t(`home.svc.${n}.t`)}</h4>
-              <p className="di-sol-desc">{t(`home.svc.${n}.d`)}</p>
-              <span className="di-sol-arrow">Read more →</span>
+          {(["01", "02", "03", "04", "05", "06", "07", "08"] as const).map((n, i) => (
+            <Link
+              key={n}
+              to="/services"
+              className="di-sol-tile di-sol-card fx"
+              style={delay(i % 4)}
+            >
+              <div className="di-sol-media">
+                <img src={SERVICE_IMAGES[i]} alt="" loading="lazy" decoding="async" />
+                <span className="di-sol-num">{n}</span>
+              </div>
+              <div className="di-sol-body">
+                <h4 className="di-sol-title">{t(`home.svc.${n}.t`)}</h4>
+                <p className="di-sol-desc">{t(`home.svc.${n}.d`)}</p>
+                <span className="di-sol-arrow">
+                  {t("home.svc.more").replace(/\s*→\s*$/, "")}
+                  <Icon name="arrow" size={16} />
+                </span>
+              </div>
             </Link>
           ))}
         </div>
+      </section>
+
+      {/* ============ Workshop film ============ */}
+      <section className="di-film">
+        <div className="di-reel" aria-hidden>
+          {[1, 2, 3, 4].map((n) => (
+            <img key={n} src={`/afs/team/film-${n}.webp`} alt="" loading="lazy" decoding="async" />
+          ))}
+        </div>
+        <div className="di-film-tint" />
+        <div className="di-film-inner fx">
+          <div className="di-eyebrow di-eyebrow-light">
+            <span className="di-eyebrow-rule" />
+            <span>{t("home.film.label")}</span>
+          </div>
+          <h2 className="di-film-h2">
+            {t("home.film.h2a")} <b>{t("home.film.h2b")}</b>
+          </h2>
+          <p className="di-film-p">{t("home.film.p")}</p>
+          <Link to="/facilities" className="di-btn di-btn-solid di-film-cta">
+            <span className="di-film-play" aria-hidden>
+              <Icon name="play" size={14} />
+            </span>
+            {t("home.film.cta")}
+          </Link>
+        </div>
+      </section>
+
+      {/* ============ Why Choose AFS ============ */}
+      <section className="di-why2">
+        <div className="di-why2-inner">
+          <div className="di-why2-media fx fx-left">
+            <img src={photos.serviceBays} alt={t("home.why.imgCaption")} loading="lazy" />
+            <div className="di-why2-badge">
+              <strong>
+                <CountUp end={25} suffix="+" />
+              </strong>
+              <span>{t("home.why.badge")}</span>
+            </div>
+          </div>
+          <div className="di-why2-body">
+            <div className="di-eyebrow di-eyebrow-dark">
+              <span className="di-eyebrow-rule" />
+              <span>{t("services.why.label")}</span>
+            </div>
+            <h2 className="di-why2-h2">
+              {t("services.why.h2a")} <b>{t("services.why.h2b")}</b>
+            </h2>
+            <div className="di-why2-grid">
+              {whyItems.map(([title, desc], i) => (
+                <div key={i} className="di-why2-item fx" style={delay(i % 2, 90)}>
+                  <span className="di-why2-ico">
+                    <Icon name={WHY_ICONS[i] ?? "check"} />
+                  </span>
+                  <div>
+                    <h4>{title}</h4>
+                    <p>{desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ How it works ============ */}
+      <section className="di-process">
+        <div className="di-process-head">
+          <div className="di-eyebrow di-eyebrow-dark">
+            <span className="di-eyebrow-rule" />
+            <span>{t("home.process.label")}</span>
+          </div>
+          <h2 className="di-process-h2">
+            {t("home.process.h2a")} <b>{t("home.process.h2b")}</b>
+          </h2>
+          <p className="di-process-lead">{t("home.process.lead")}</p>
+        </div>
+        <ol className="di-steps">
+          {PROCESS.map((p, i) => (
+            <li key={p.n} className="di-step fx" style={delay(i, 120)}>
+              <span className="di-step-ico">
+                <Icon name={p.icon} size={26} />
+                <span className="di-step-n">{p.n}</span>
+              </span>
+              <h4>{t(`home.process.${p.n}.t`)}</h4>
+              <p>{t(`home.process.${p.n}.d`)}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* ============ Makes We Service — auto-sliding brand logos ============ */}
@@ -202,91 +326,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ============ Stats strip ============ */}
-      <section className="di-stats">
-        <div className="di-stats-inner">
-          <div className="di-stat">
-            <div className="di-stat-num">25+</div>
-            <div className="di-stat-label">{t("home.kpi.years")}</div>
-          </div>
-          <div className="di-stat">
-            <div className="di-stat-num">3,000+ m²</div>
-            <div className="di-stat-label">{t("home.kpi.facility")}</div>
-          </div>
-          <div className="di-stat">
-            <div className="di-stat-num">1,000+</div>
-            <div className="di-stat-label">{t("home.kpi.vehicles")}</div>
-          </div>
-          <div className="di-stat">
-            <div className="di-stat-num">24/7</div>
-            <div className="di-stat-label">{t("home.kpi.support")}</div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ Why Choose AFS ============ */}
-      <section className="di-why">
-        <div className="di-why-head">
-          <div className="di-eyebrow di-eyebrow-dark">
-            <span className="di-eyebrow-rule" />
-            <span>{t("services.why.label")}</span>
-          </div>
-          <h2 className="di-why-h2">
-            {t("services.why.h2a")} <b>{t("services.why.h2b")}</b>
-          </h2>
-        </div>
-        <div className="di-why-grid">
-          {whyItems.map(([title, desc], i) => (
-            <div key={i} className="di-why-item">
-              <span className="di-why-check" aria-hidden>✔</span>
-              <div>
-                <h4 className="di-why-title">{title}</h4>
-                <p className="di-why-desc">{desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ============ Insights row ============ */}
-      <section className="di-insights">
-        <div className="di-insights-head">
-          <h2 className="di-insights-h2">Insights</h2>
-          <Link to="/about" className="di-insights-more">
-            All articles →
-          </Link>
-        </div>
-        <div className="di-insights-grid">
-          <Link to="/sustainability" className="di-insight">
-            <div className="di-insight-img">
-              <img src={img.ev} alt="EV" />
-            </div>
-            <div className="di-insight-tag">Sustainability</div>
-            <h3 className="di-insight-title">
-              Preparing Ethiopia's diplomatic fleets for the EV transition
-            </h3>
-          </Link>
-          <Link to="/facilities" className="di-insight">
-            <div className="di-insight-img">
-              <img src={media.pit} alt="Facility" />
-            </div>
-            <div className="di-insight-tag">Facilities</div>
-            <h3 className="di-insight-title">
-              Inside a modern 3,000 m² automotive service facility
-            </h3>
-          </Link>
-          <Link to="/clients" className="di-insight">
-            <div className="di-insight-img">
-              <img src={media.toolBench} alt="Diagnostics" />
-            </div>
-            <div className="di-insight-tag">Diagnostics</div>
-            <h3 className="di-insight-title">
-              Computerized fault-tracing across mixed international fleets
-            </h3>
-          </Link>
-        </div>
-      </section>
-
       {/* ============ Client Voices — testimonials ============ */}
       <section className="di-voices">
         <div className="di-voices-head">
@@ -298,7 +337,9 @@ function HomePage() {
             {t("home.quotes.h2a")} <b>{t("home.quotes.h2b")}</b>
           </h2>
           <p className="di-voices-lead">{t("home.quotes.lead")}</p>
-          <Link to="/documents" className="di-voices-link">{t("home.quotes.viewDocs")}</Link>
+          <Link to="/documents" className="di-voices-link">
+            {t("home.quotes.viewDocs")}
+          </Link>
         </div>
         <div className="di-voices-marquee" aria-label="Client testimonials">
           <div className="di-voices-track">
@@ -314,7 +355,9 @@ function HomePage() {
                   return (
                     <figure className="di-voice" key={`${g}-${q.id}`}>
                       <div className="di-voice-head">
-                        <div className="di-voice-avatar" aria-hidden>{initials}</div>
+                        <div className="di-voice-avatar" aria-hidden>
+                          {initials}
+                        </div>
                         <figcaption className="di-voice-id">
                           <span className="di-voice-name">{q.name}</span>
                           <span className="di-voice-role">{q.role}</span>
@@ -322,7 +365,9 @@ function HomePage() {
                         </figcaption>
                       </div>
                       <blockquote className="di-voice-text">
-                        <span className="di-voice-mark" aria-hidden>“</span>
+                        <span className="di-voice-mark" aria-hidden>
+                          “
+                        </span>
                         {q.quote}
                       </blockquote>
                     </figure>
@@ -334,27 +379,57 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ============ Private Demonstration ============ */}
-      <RequestDemo />
-
-      {/* ============ Closing CTA ============ */}
-      <section className="di-cta">
-        <div className="di-cta-inner">
+      {/* ============ Closing CTA + direct contact ============ */}
+      <section className="di-cta di-cta-img">
+        <div className="di-cta-bg" aria-hidden>
+          <img src={media.serviceCenter} alt="" loading="lazy" />
+        </div>
+        <div className="di-cta-inner fx">
           <div className="di-eyebrow di-eyebrow-light">
             <span className="di-eyebrow-rule" />
-            <span>Get in touch</span>
+            <span>{t("home.cta.label")}</span>
           </div>
           <h2 className="di-cta-h2">
             {t("home.cta.h2a")} {t("home.cta.h2b")}
           </h2>
+          <p className="di-cta-p">{t("home.cta.p")}</p>
           <div className="di-cta-btns">
             <Link to="/contact" className="di-btn di-btn-solid">
               {t("home.cta.book")}
             </Link>
-            <Link to="/services" className="di-btn di-btn-ghost">
-              {t("home.cta.view")}
-            </Link>
+            <a href={`tel:${SITE_PHONE_TEL}`} className="di-btn di-btn-ghost">
+              {t("cta.call")}
+            </a>
           </div>
+        </div>
+        <div className="di-cta-contact fx" style={delay(2, 120)}>
+          <a href={`tel:${SITE_PHONE_TEL}`} className="di-cc-item">
+            <span className="di-cc-ico">
+              <Icon name="phone" />
+            </span>
+            <span>
+              <small>{t("con.info.phone")}</small>
+              <strong>{SITE_PHONE_DISPLAY}</strong>
+            </span>
+          </a>
+          <a href={`mailto:${SITE_EMAIL}`} className="di-cc-item">
+            <span className="di-cc-ico">
+              <Icon name="mail" />
+            </span>
+            <span>
+              <small>{t("con.info.email")}</small>
+              <strong>{SITE_EMAIL.replace("@", "@\u200b")}</strong>
+            </span>
+          </a>
+          <Link to="/contact" className="di-cc-item">
+            <span className="di-cc-ico">
+              <Icon name="pin" />
+            </span>
+            <span>
+              <small>{t("con.info.hoursV")}</small>
+              <strong>{t("home.cta.visit")}</strong>
+            </span>
+          </Link>
         </div>
       </section>
     </div>

@@ -37,7 +37,7 @@ export function SiteContactLinks({ variant = "footer" }: { variant?: Variant }) 
       </a>
       <a className={`${className}-item`} href={`mailto:${SITE_EMAIL}`}>
         <EmailIcon />
-        <span>{SITE_EMAIL}</span>
+        <span>{SITE_EMAIL.replace("@", "@\u200b")}</span>
       </a>
     </div>
   );

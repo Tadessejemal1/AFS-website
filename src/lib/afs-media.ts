@@ -43,10 +43,44 @@ export const media = {
   wasteBins: `${base}/photo_5951999734052490734_y.jpg`,
 } as const;
 
+// Professional photo set (Dec 2026): colour-corrected WebP in /public/afs/team
+const team = "/afs/team";
+export const photos = {
+  preventive: `${team}/preventive-maintenance.webp`,
+  repairs: `${team}/corrective-repairs.webp`,
+  engine: `${team}/engine-overhaul.webp`,
+  diagnostics: `${team}/electrical-diagnostics.webp`,
+  bodyPaint: `${team}/body-paint.webp`,
+  spareParts: `${team}/spare-parts.webp`,
+  serviceBays: `${team}/why-service-bays.webp`,
+  heroServices: `${team}/hero-services.webp`,
+  heroFacilities: `${team}/hero-facilities.webp`,
+  heroClients: `${team}/hero-clients.webp`,
+  heroAbout: `${team}/hero-about.webp`,
+  generalManager: `${team}/general-manager.webp`,
+  facServiceBays: `${team}/fac-service-bays.webp`,
+  facPaintBooth: `${team}/fac-paint-booth.webp`,
+  facWashBay: `${team}/fac-wash-bay.webp`,
+  facCustomerOffice: `${team}/fac-customer-office.webp`,
+  facEngineBay: `${team}/fac-engine-bay.webp`,
+  facRepairBay: `${team}/fac-repair-bay.webp`,
+  facVehicleLift: `${team}/fac-vehicle-lift.webp`,
+  roomSpare: `${team}/room-spare.webp`,
+  svcRepairs: `${team}/svc-repairs.webp`,
+  svcPreventive: `${team}/svc-preventive.webp`,
+  svcBodyPaint: `${team}/svc-body-paint.webp`,
+  roomTools: `${team}/room-tools.webp`,
+  roomEngine: `${team}/room-engine.webp`,
+} as const;
+
 export const videos = [
-  { src: `${base}/engine.mp4`, key: "engine", poster: media.engineRoom },
-  { src: `${base}/Body%20work%20and%20painting%20room.mp4`, key: "bodypaint", poster: media.workshopArea },
-  { src: `${base}/electric%20room.mp4`, key: "electric", poster: media.electricRoom },
-  { src: `${base}/car%20wash.mp4`, key: "carwash", poster: media.liftService },
+  { src: `${base}/engine.mp4`, key: "engine", poster: photos.engine },
+  {
+    src: `${base}/Body%20work%20and%20painting%20room.mp4`,
+    key: "bodypaint",
+    poster: `${team}/poster-bodypaint.webp`,
+  },
+  { src: `${base}/electric%20room.mp4`, key: "electric", poster: photos.diagnostics },
+  { src: `${base}/car%20wash.mp4`, key: "carwash", poster: photos.facWashBay },
   { src: `${base}/compressor.mp4`, key: "compressor", poster: media.compressor },
 ] as const;

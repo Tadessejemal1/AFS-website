@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { useSite } from "@/lib/site-context";
@@ -7,16 +8,15 @@ import { sendLeadEmail } from "@/lib/email";
 import { SITE_EMAIL } from "@/lib/site-contact";
 import { SiteContactLinks } from "@/components/SiteContactLinks";
 
-
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Book an Inspection — AFS International" },
-      { name: "description", content: "Book an inspection with the AFS team in Addis Ababa. Private, priority scheduling for fleet operators." },
-      { property: "og:title", content: "Book an Inspection — AFS International" },
-      { property: "og:description", content: "Reserve a private inspection with AFS in Addis Ababa." },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/contact",
+      title: "Book a Fleet Inspection — Contact AFS International",
+      description:
+        "Book a vehicle or fleet inspection with AFS International in Addis Ababa. Call +251 911 527 800 or send a request — we reply within one business day.",
+      crumb: "Contact",
+    }),
   component: ContactPage,
 });
 
@@ -48,7 +48,6 @@ function ContactPage() {
   const [firstName, setFirstName] = useState("");
   const [slot, setSlot] = useState<SchedulerValue | null>(null);
   const [confirmedSlot, setConfirmedSlot] = useState<SchedulerValue | null>(null);
-
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -98,20 +97,30 @@ function ContactPage() {
     }
   };
 
-
   return (
     <>
       <section className="page-hero contact-hero">
         <div className="wrap hero-content">
           <div className="label">{t("con.hero.label")}</div>
-          <h1>{t("con.hero.h1a")} <b><i>{t("con.hero.h1b")}</i></b></h1>
+          <h1>
+            {t("con.hero.h1a")}{" "}
+            <b>
+              <i>{t("con.hero.h1b")}</i>
+            </b>
+          </h1>
           <p className="lead">{t("con.hero.lead")}</p>
           <div className="hero-meta">
-            <span><em>24/7</em> Emergency Response</span>
+            <span>
+              <em>24/7</em> Emergency Response
+            </span>
             <span className="dot" aria-hidden />
-            <span><em>≤ 1</em> Business Day Reply</span>
+            <span>
+              <em>≤ 1</em> Business Day Reply
+            </span>
             <span className="dot" aria-hidden />
-            <span><em>Priority</em> Fleet Scheduling</span>
+            <span>
+              <em>Priority</em> Fleet Scheduling
+            </span>
           </div>
         </div>
       </section>
@@ -122,8 +131,8 @@ function ContactPage() {
             <span className="label blue">{t("con.info.label")}</span>
             <h3>Speak with our client team.</h3>
             <p className="info-lede">
-              Reserve a private inspection or start a conversation about your fleet's
-              lifecycle plan. We reply within one business day.
+              Reserve a private inspection or start a conversation about your fleet's lifecycle
+              plan. We reply within one business day.
             </p>
 
             <ul className="info-list">
@@ -161,7 +170,6 @@ function ContactPage() {
                 Open in Google Maps ↗
               </a>
             </div>
-
           </aside>
 
           <div className="contact-form-card">
@@ -171,14 +179,20 @@ function ContactPage() {
                 <div className="demo-check" aria-hidden>
                   <svg viewBox="0 0 40 40" fill="none">
                     <circle cx="20" cy="20" r="18" stroke="currentColor" strokeWidth="1.5" />
-                    <path d="M12 20.5l5.5 5.5L28 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <path
+                      d="M12 20.5l5.5 5.5L28 15"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 </div>
                 <span className="label blue">Inspection Requested</span>
                 <h3>Thank you, {firstName}.</h3>
                 <p>
-                  Your inspection request has been received. A member of our client team
-                  will confirm your scheduling window within one business day.
+                  Your inspection request has been received. A member of our client team will
+                  confirm your scheduling window within one business day.
                 </p>
                 {confirmedSlot && (
                   <div className="ref-slot">
@@ -197,13 +211,15 @@ function ContactPage() {
                   type="button"
                   className="btn outline"
                   onClick={() => {
-                    setStatus("idle"); setRefCode(""); setFirstName("");
-                    setSlot(null); setConfirmedSlot(null);
+                    setStatus("idle");
+                    setRefCode("");
+                    setFirstName("");
+                    setSlot(null);
+                    setConfirmedSlot(null);
                   }}
                 >
                   Submit another request
                 </button>
-
               </div>
             ) : (
               <form onSubmit={onSubmit} noValidate>
@@ -214,21 +230,47 @@ function ContactPage() {
                 </div>
 
                 <div className="demo-row">
-                  <Field label={t("con.form.name")} name="name" placeholder={t("con.form.namePh")} error={errors.name} />
-                  <Field label={t("con.form.org")} name="org" placeholder={t("con.form.orgPh")} error={errors.org} />
+                  <Field
+                    label={t("con.form.name")}
+                    name="name"
+                    placeholder={t("con.form.namePh")}
+                    error={errors.name}
+                  />
+                  <Field
+                    label={t("con.form.org")}
+                    name="org"
+                    placeholder={t("con.form.orgPh")}
+                    error={errors.org}
+                  />
                 </div>
 
                 <div className="demo-row">
-                  <Field label={t("con.form.email")} name="email" type="email" placeholder={t("con.form.emailPh")} error={errors.email} />
-                  <Field label="Phone (optional)" name="phone" type="tel" placeholder="+251 …" error={errors.phone} />
+                  <Field
+                    label={t("con.form.email")}
+                    name="email"
+                    type="email"
+                    placeholder={t("con.form.emailPh")}
+                    error={errors.email}
+                  />
+                  <Field
+                    label="Phone (optional)"
+                    name="phone"
+                    type="tel"
+                    placeholder="+251 …"
+                    error={errors.phone}
+                  />
                 </div>
 
                 <div className={`cfield${errors.service ? " has-err" : ""}`}>
                   <label htmlFor="service">Service</label>
                   <select id="service" name="service" defaultValue="">
-                    <option value="" disabled>Select service</option>
+                    <option value="" disabled>
+                      Select service
+                    </option>
                     {SERVICE_OPTIONS.map((s) => (
-                      <option key={s} value={s}>{s}</option>
+                      <option key={s} value={s}>
+                        {s}
+                      </option>
                     ))}
                   </select>
                   {errors.service && <span className="err">{errors.service}</span>}
@@ -236,15 +278,17 @@ function ContactPage() {
 
                 <div className={`cfield${errors.msg ? " has-err" : ""}`}>
                   <label htmlFor="msg">{t("con.form.msg")}</label>
-                  <textarea id="msg" name="msg" rows={4} placeholder={t("con.form.msgPh")} maxLength={800} />
+                  <textarea
+                    id="msg"
+                    name="msg"
+                    rows={4}
+                    placeholder={t("con.form.msgPh")}
+                    maxLength={800}
+                  />
                   {errors.msg && <span className="err">{errors.msg}</span>}
                 </div>
 
-                <InspectionScheduler
-                  value={slot}
-                  onChange={setSlot}
-                  error={errors.slot}
-                />
+                <InspectionScheduler value={slot} onChange={setSlot} error={errors.slot} />
 
                 <button type="submit" className="btn dark solid" disabled={status === "submitting"}>
                   {status === "submitting" ? "Sending…" : t("con.form.submit")}
@@ -252,12 +296,14 @@ function ContactPage() {
 
                 {status === "error" && (
                   <p className="demo-fine err" role="alert">
-                    Something went wrong sending your request. Please email us directly at
-                    {" "}{SITE_EMAIL}.
+                    Something went wrong sending your request. Please email us directly at{" "}
+                    {SITE_EMAIL}.
                   </p>
                 )}
 
-                <p className="demo-fine">Your information stays private. We reply within one business day.</p>
+                <p className="demo-fine">
+                  Your information stays private. We reply within one business day.
+                </p>
               </form>
             )}
           </div>
@@ -268,8 +314,18 @@ function ContactPage() {
 }
 
 function Field({
-  label, name, type = "text", placeholder, error,
-}: { label: string; name: string; type?: string; placeholder?: string; error?: string }) {
+  label,
+  name,
+  type = "text",
+  placeholder,
+  error,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  placeholder?: string;
+  error?: string;
+}) {
   return (
     <div className={`cfield${error ? " has-err" : ""}`}>
       <label htmlFor={name}>{label}</label>

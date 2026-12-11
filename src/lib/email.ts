@@ -29,9 +29,7 @@ export async function sendLeadEmail(
   subject: string,
   fields: Record<string, string>,
 ): Promise<LeadResult> {
-  const filled = Object.fromEntries(
-    Object.entries(fields).filter(([, v]) => v && v.trim() !== ""),
-  );
+  const filled = Object.fromEntries(Object.entries(fields).filter(([, v]) => v && v.trim() !== ""));
   const body = Object.entries(filled)
     .map(([k, v]) => `${k}: ${v}`)
     .join("\n");
