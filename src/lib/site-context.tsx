@@ -78,6 +78,7 @@ const EN: Dict = {
     "Work is completed with genuine parts and checked by a supervisor before release.",
   "home.process.4.t": "Back on the road",
   "home.process.4.d": "Your vehicle is returned with a service report, ready for the next mission.",
+  "home.kpi.aria": "AFS at a glance",
   "home.kpi.years": "Years Experience",
   "home.kpi.facility": "Service Facility",
   "home.kpi.vehicles": "Vehicles Serviced",

@@ -4078,3 +4078,30 @@ body:not(.dark) .hamburger span{background:#0a3d82;}
   .site-header .wrap.hdr-inner{gap:16px;}
 }
 .hdr-right{margin-left:8px;}
+
+/* ---- Hero: key numbers card (replaces the old panel + stats band) ---- */
+.di-hero-kpis{display:grid !important; grid-template-columns:1fr 1fr; gap:0 !important; padding:8px !important;}
+.di-hero-kpis .hk{padding:22px 20px 20px; display:flex; flex-direction:column; gap:6px; position:relative;}
+.di-hero-kpis .hk:nth-child(odd){border-right:1px solid rgba(255,255,255,.14);}
+.di-hero-kpis .hk:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.14);}
+.hk-ico{width:34px; height:34px; border-radius:10px; display:grid; place-items:center; color:#fff;
+  background:linear-gradient(135deg,#4a82bd,#2f5f92); box-shadow:0 8px 18px -8px rgba(74,130,189,.9); margin-bottom:6px;}
+.hk-num{font-family:'Space Grotesk',sans-serif; font-size:34px; font-weight:600; line-height:1; letter-spacing:-.02em; color:#fff; white-space:nowrap;}
+.hk-label{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:rgba(232,237,243,.75); font-weight:600;}
+@media (min-width:1180px){ .di-hero-kpis{width:400px !important;} }
+@media (max-width:1179px){
+  .di-hero-kpis{
+    position:relative; z-index:11; margin:0 40px 48px; max-width:560px;
+    border-radius:16px; color:#fff;
+    background:linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
+    border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(14px) saturate(140%);
+  }
+}
+@media (max-width:640px){
+  .di-hero-kpis{margin:0 18px 36px; align-self:stretch;}
+  .di-hero-kpis .hk{padding:16px 14px; align-items:center; text-align:center;}
+  .hk-ico{display:none;}
+  .hk-num{font-size:26px;}
+  .hk-label{font-size:10.5px; letter-spacing:.08em;}
+  .di-home .di-hero-content{padding-bottom:28px;}
+}

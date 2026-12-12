@@ -81,72 +81,35 @@ function HomePage() {
           </div>
         </div>
 
-        <aside className="di-hero-panel" aria-label={t("home.panel.trusted")}>
+        <aside className="di-hero-panel di-hero-kpis" aria-label={t("home.kpi.aria")}>
           {(
             [
-              ["calendar", "since"],
-              ["layers", "space"],
-              ["clock", "support"],
+              ["award", 25, "+", "years"],
+              ["layers", 3000, "+ m²", "facility"],
+              ["truck", 1000, "+", "vehicles"],
+              ["clock", null, "24/7", "support"],
             ] as const
-          ).map(([icon, k]) => (
-            <div className="hp-row" key={k}>
-              <span className="hp-ico">
-                <Icon name={icon} size={20} />
+          ).map(([icon, end, suffix, k]) => (
+            <div className="hk" key={k}>
+              <span className="hk-ico">
+                <Icon name={icon} size={18} />
               </span>
-              <div>
-                <strong>{t(`home.panel.${k}.t`)}</strong>
-                <span>{t(`home.panel.${k}.d`)}</span>
-              </div>
+              <strong className="hk-num">
+                {end === null ? suffix : <CountUp end={end} suffix={suffix} />}
+              </strong>
+              <span className="hk-label">{t(`home.kpi.${k}`)}</span>
             </div>
           ))}
-          <div className="hp-trust">
-            <span className="hp-trust-label">{t("home.panel.trusted")}</span>
-            <div className="hp-logos">
-              {TRUSTED_LOGOS.slice(0, 4).map((p) => (
-                <span className="hp-logo" key={p.name} title={p.name}>
-                  <img src={p.logo} alt={p.name} />
-                </span>
-              ))}
-            </div>
-          </div>
         </aside>
 
-        <a href="#stats" className="di-hero-scroll" aria-label={t("home.scroll")}>
+        <a href="#trusted" className="di-hero-scroll" aria-label={t("home.scroll")}>
           <span className="di-hero-mouse" aria-hidden />
           {t("home.scroll")}
         </a>
       </section>
 
-      {/* ============ Stats strip ============ */}
-      <section className="di-stats" id="stats">
-        <div className="di-stats-inner">
-          <div className="di-stat">
-            <div className="di-stat-num">
-              <CountUp end={25} suffix="+" />
-            </div>
-            <div className="di-stat-label">{t("home.kpi.years")}</div>
-          </div>
-          <div className="di-stat">
-            <div className="di-stat-num">
-              <CountUp end={3000} suffix="+ m²" />
-            </div>
-            <div className="di-stat-label">{t("home.kpi.facility")}</div>
-          </div>
-          <div className="di-stat">
-            <div className="di-stat-num">
-              <CountUp end={1000} suffix="+" />
-            </div>
-            <div className="di-stat-label">{t("home.kpi.vehicles")}</div>
-          </div>
-          <div className="di-stat">
-            <div className="di-stat-num">24/7</div>
-            <div className="di-stat-label">{t("home.kpi.support")}</div>
-          </div>
-        </div>
-      </section>
-
       {/* ============ Trusted By — auto-sliding logo wall ============ */}
-      <section className="di-trusted">
+      <section className="di-trusted" id="trusted">
         <div className="di-trusted-head">
           <div className="di-eyebrow di-eyebrow-dark">
             <span className="di-eyebrow-rule" />
