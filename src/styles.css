@@ -4049,3 +4049,32 @@ body:not(.dark) .site-header .theme-toggle{color:#0a3d82; border-color:#c9d5e4; 
 body:not(.dark) .site-header .theme-toggle:hover{background:#eef3f9; border-color:#0a3d82;}
 body:not(.dark) .hamburger{border-color:#c9d5e4; background:#fff;}
 body:not(.dark) .hamburger span{background:#0a3d82;}
+
+/* ---- Hero: taller, with a silent workshop video background ---- */
+.di-home .di-hero{min-height:100vh; min-height:100svh;}
+.di-hero-video{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  opacity:0; transition:opacity 1.2s ease;
+}
+.di-hero-video.is-playing{opacity:1;}
+.di-home .di-hero-tint{
+  background:
+    linear-gradient(to right, rgba(10,20,48,.88) 0%, rgba(10,20,48,.62) 42%, rgba(10,20,48,.28) 100%),
+    linear-gradient(to top, rgba(10,20,48,.7) 0%, transparent 50%);
+}
+.di-home .di-hero-lead{max-width:540px;}
+@media (max-width:1024px){
+  .di-home .di-hero{min-height:92vh; min-height:92svh;}
+}
+@media (max-width:640px){
+  .di-home .di-hero{min-height:88vh; min-height:88svh;}
+  .di-home .di-hero-tint{background:linear-gradient(to top, rgba(10,20,48,.92) 0%, rgba(10,20,48,.62) 55%, rgba(10,20,48,.45) 100%);}
+}
+@media (prefers-reduced-motion: reduce){ .di-hero-video{display:none;} }
+/* Header spacing: keep the logo text, menu and controls from touching */
+@media (max-width:1440px){ .logo .wordmark{display:none !important;} }
+@media (max-width:1320px){
+  .navlinks a, .navlinks a:not(.x){padding:12px 8px; font-size:13.5px;}
+  .site-header .wrap.hdr-inner{gap:16px;}
+}
+.hdr-right{margin-left:8px;}

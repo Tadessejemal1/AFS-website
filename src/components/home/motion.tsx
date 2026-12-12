@@ -103,3 +103,58 @@ export function LoopVideo({ src, poster }: { src: string; poster: string }) {
 
   return <video ref={ref} poster={poster} muted loop playsInline preload="none" aria-hidden />;
 }
+
+/**
+ * Full-bleed hero background video. Autoplays muted; fades in once frames
+ * are actually playing (also when playback began before hydration), and
+ * pauses while scrolled off-screen to save battery.
+ */
+export function HeroVideo({
+  src,
+  poster,
+  className,
+}: {
+  src: string;
+  poster: string;
+  className?: string;
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (reduceMotion()) {
+      v.pause();
+      return;
+    }
+    const show = () => v.classList.add("is-playing");
+    if (!v.paused && v.readyState >= 3) show();
+    v.addEventListener("playing", show);
+    v.muted = true;
+    v.play().catch(() => {});
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    });
+    io.observe(v);
+    return () => {
+      v.removeEventListener("playing", show);
+      io.disconnect();
+    };
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      className={className}
+      src={src}
+      poster={poster}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      aria-hidden
+    />
+  );
+}

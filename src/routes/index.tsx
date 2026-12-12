@@ -7,7 +7,7 @@ import { TESTIMONIALS } from "@/lib/afs-testimonials";
 import { useSite } from "@/lib/site-context";
 import { SITE_EMAIL, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from "@/lib/site-contact";
 import type { CSSProperties } from "react";
-import { CountUp, useScrollFx } from "@/components/home/motion";
+import { CountUp, HeroVideo, useScrollFx } from "@/components/home/motion";
 import { Icon } from "@/components/home/icons";
 
 const delay = (i: number, step = 80) => ({ "--fx-d": `${i * step}ms` }) as CSSProperties;
@@ -48,6 +48,11 @@ function HomePage() {
       <section className="di-hero">
         <div className="di-hero-bg">
           <img src={media.storefront} alt="AFS operations" className="di-hero-img" />
+          <HeroVideo
+            className="di-hero-video"
+            src="/afs/hero-loop.mp4"
+            poster="/afs/hero-loop.jpg"
+          />
           <div className="di-hero-tint" />
         </div>
 

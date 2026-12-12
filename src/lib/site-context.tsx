@@ -43,7 +43,7 @@ const EN: Dict = {
   "home.hero.h1b": "Committed to service.",
   "home.hero.h1c": "",
   "home.hero.p":
-    "Ethiopia's leading automotive fleet management, vehicle maintenance and technical service provider — for government, UN, NGO, diplomatic, and private-sector fleets.",
+    "Ethiopia's trusted fleet maintenance and management partner — for government, UN, NGO, diplomatic and private fleets.",
   "home.hero.ctaRequest": "Partner With Us",
   "home.hero.ctaExplore": "Our Capabilities",
 
@@ -551,7 +551,7 @@ const AM: Dict = {
   "home.hero.h1b": "ለአገልግሎት ቁርጠኛ።",
   "home.hero.h1c": "",
   "home.hero.p":
-    "የኢትዮጵያ ቀዳሚ የተሽከርካሪ ፍሊት አስተዳደር፣ ጥገና እና ቴክኒካል አገልግሎት አቅራቢ — ለመንግስት፣ ለተባበሩት መንግስታት፣ ለበጎ አድራጎት፣ ለዲፕሎማቲክ እና ለግል ዘርፍ ፍሊቶች።",
+    "የኢትዮጵያ ታማኝ የፍሊት ጥገና እና አስተዳደር አጋር — ለመንግስት፣ ለተ.መ.ድ፣ ለበጎ አድራጎት፣ ለዲፕሎማቲክ እና ለግል ፍሊቶች።",
   "home.hero.ctaRequest": "አጋር ይሁኑን",
   "home.hero.ctaExplore": "አቅማቻችንን ይዩ",
 
