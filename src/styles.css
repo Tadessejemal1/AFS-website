@@ -4012,3 +4012,40 @@ html{scroll-behavior:smooth;}
 @media (max-width:1024px){ .logo .logo-lockup{height:30px;} }
 .site-footer .brand{display:block;}
 .site-footer .brand .foot-logo{width:210px; height:auto; display:block; margin-bottom:6px;}
+
+/* ============================================================
+   WHITE HEADER — brand-blue logo shown on a clean white bar
+   (dark mode keeps the navy header with the white logo)
+   ============================================================ */
+.logo .logo-on-dark{display:none;}
+body.dark .logo .logo-on-light{display:none;}
+body.dark .logo .logo-on-dark{display:block;}
+
+body:not(.dark) .site-header,
+body:not(.dark) .site-header.scrolled{
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(12px) saturate(150%);
+  color:#0f1b3d;
+  border-bottom:1px solid #e3e9f1;
+  box-shadow:0 6px 24px -18px rgba(15,27,61,.35);
+}
+body:not(.dark) .site-header.scrolled{box-shadow:0 10px 30px -18px rgba(15,27,61,.45);}
+body:not(.dark) .logo .logo-lockup{filter:none;}
+body:not(.dark) .logo .wordmark{border-left-color:#d5deea;}
+body:not(.dark) .logo .wordmark b{color:#0a3d82;}
+body:not(.dark) .logo .wordmark span{color:#5b6b83;}
+body:not(.dark) .navlinks a,
+body:not(.dark) .navlinks a:not(.x){color:#33415c;}
+body:not(.dark) .navlinks a:hover,
+body:not(.dark) .navlinks a.active{color:#0a3d82;}
+body:not(.dark) .navlinks a::after,
+body:not(.dark) .navlinks a.active::after{background:#0a3d82;}
+body:not(.dark) .nav-cta,
+body:not(.dark) .nav-cta:not(.x){background:#0a3d82; border-color:#0a3d82; color:#fff;}
+body:not(.dark) .nav-cta:hover{background:#0d4ea5; border-color:#0d4ea5;}
+body:not(.dark) .site-header .lang-select{color:#0a3d82; border-color:#c9d5e4; background-color:#fff;}
+body:not(.dark) .site-header .lang-select option{background:#fff; color:#0f1b3d;}
+body:not(.dark) .site-header .theme-toggle{color:#0a3d82; border-color:#c9d5e4; background:#fff;}
+body:not(.dark) .site-header .theme-toggle:hover{background:#eef3f9; border-color:#0a3d82;}
+body:not(.dark) .hamburger{border-color:#c9d5e4; background:#fff;}
+body:not(.dark) .hamburger span{background:#0a3d82;}

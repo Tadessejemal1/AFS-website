@@ -1,7 +1,8 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useSite } from "@/lib/site-context";
-import afsLockup from "@/assets/afs-lockup-white.svg";
+import afsLockupWhite from "@/assets/afs-lockup-white.svg";
+import afsLockupBlue from "@/assets/afs-lockup.svg";
 
 const NAV = [
   { to: "/", key: "nav.home" },
@@ -16,15 +17,32 @@ const NAV = [
 
 function SunIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} width={16} height={16}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      width={16}
+      height={16}
+    >
       <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" strokeLinecap="round" />
+      <path
+        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
 function MoonIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} width={16} height={16}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      width={16}
+      height={16}
+    >
       <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" strokeLinejoin="round" />
     </svg>
   );
@@ -89,7 +107,21 @@ export function SiteHeader() {
       <header className={`site-header${scrolled ? " scrolled" : ""}`}>
         <div className="wrap hdr-inner">
           <Link to="/" className="logo">
-            <img src={afsLockup} alt="AFS International" className="logo-lockup" width={150} height={34} />
+            <img
+              src={afsLockupBlue}
+              alt="AFS International"
+              className="logo-lockup logo-on-light"
+              width={150}
+              height={34}
+            />
+            <img
+              src={afsLockupWhite}
+              alt=""
+              aria-hidden
+              className="logo-lockup logo-on-dark"
+              width={150}
+              height={34}
+            />
             <div className="wordmark">
               <b>Automotive Fleet Services</b>
               <span>International PLC</span>
@@ -125,11 +157,7 @@ export function SiteHeader() {
       <aside className="mobile-menu" aria-label={t("nav.mobileNav")}>
         <nav className="m-nav">
           {NAV.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              className={`m-link${isActive(n.to) ? " active" : ""}`}
-            >
+            <Link key={n.to} to={n.to} className={`m-link${isActive(n.to) ? " active" : ""}`}>
               {t(n.key)}
             </Link>
           ))}
