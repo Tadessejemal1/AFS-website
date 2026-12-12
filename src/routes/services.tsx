@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
+import { HowItWorks } from "@/components/HowItWorks";
 import { pageHead } from "@/lib/seo";
 import { img } from "@/lib/afs-images";
 import { media, photos } from "@/lib/afs-media";
@@ -81,6 +82,8 @@ function ServicesPage() {
           </div>
         );
       })}
+
+      <HowItWorks />
 
       <section className="section off">
         <div className="wrap">

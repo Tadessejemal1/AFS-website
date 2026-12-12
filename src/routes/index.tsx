@@ -25,13 +25,6 @@ const SERVICE_IMAGES = [
 ];
 
 const WHY_ICONS = ["award", "layers", "users", "shield", "tool", "heart", "leaf", "pin"];
-const PROCESS = [
-  { n: "1", icon: "calendar" },
-  { n: "2", icon: "search" },
-  { n: "3", icon: "check" },
-  { n: "4", icon: "truck" },
-];
-
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
@@ -272,32 +265,6 @@ function HomePage() {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* ============ How it works ============ */}
-      <section className="di-process">
-        <div className="di-process-head">
-          <div className="di-eyebrow di-eyebrow-dark">
-            <span className="di-eyebrow-rule" />
-            <span>{t("home.process.label")}</span>
-          </div>
-          <h2 className="di-process-h2">
-            {t("home.process.h2a")} <b>{t("home.process.h2b")}</b>
-          </h2>
-          <p className="di-process-lead">{t("home.process.lead")}</p>
-        </div>
-        <ol className="di-steps">
-          {PROCESS.map((p, i) => (
-            <li key={p.n} className="di-step fx" style={delay(i, 120)}>
-              <span className="di-step-ico">
-                <Icon name={p.icon} size={26} />
-                <span className="di-step-n">{p.n}</span>
-              </span>
-              <h4>{t(`home.process.${p.n}.t`)}</h4>
-              <p>{t(`home.process.${p.n}.d`)}</p>
-            </li>
-          ))}
-        </ol>
       </section>
 
       {/* ============ Makes We Service — auto-sliding brand logos ============ */}

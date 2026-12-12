@@ -3998,3 +3998,8 @@ html{scroll-behavior:smooth;}
   .di-trusted-group[aria-hidden="true"], .di-brands-group[aria-hidden="true"], .di-voices-group[aria-hidden="true"]{ display:none; }
   .di-trusted-group > *, .di-brands-group > *, .di-voices-group > *{ scroll-snap-align:start; }
 }
+
+/* ---- How it works (Services page) ---- */
+.how-it-works{background:linear-gradient(180deg,#fff 0%,var(--di-ice,#eef3f8) 100%);}
+.how-it-works .svc-head h2 b{color:var(--di-blue,#3b6fa0); font-weight:inherit;}
+.how-it-works .di-steps{margin-top:8px;}
