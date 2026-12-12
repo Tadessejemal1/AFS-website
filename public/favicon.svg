@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200"><rect x="-100" y="-100" width="200" height="200" rx="40" fill="#0a3d82"/><g fill="#ffffff" transform="scale(1.08)">
+<g id="emblem">
+  <ellipse cx="0" cy="0" rx="22" ry="20"/>
+  <circle cx="0" cy="-45" r="14"/>
+  <path d="M-8,-14 C-6,-22 -7,-28 -6,-33 L6,-33 C7,-28 6,-22 8,-14 Z"/>
+  <circle cx="0" cy="45" r="14"/>
+  <path d="M-8,14 C-6,22 -7,28 -6,33 L6,33 C7,28 6,22 8,14 Z"/>
+  <g id="half">
+    <path d="M16,-8 C30,-4 40,-11 62,-11 C74,-11 80,-6 80,0 C80,6 74,11 62,11 C40,11 30,4 16,8 Z"/>
+    <path d="M10,-15 C20,-29 32,-40 52,-40 L78,-40 L78,-18 L56,-18 C44,-18 34,-12 22,-2 Z"/>
+    <path d="M10,15 C20,29 32,40 52,40 L78,40 L78,18 L56,18 C44,18 34,12 22,2 Z"/>
+  </g>
+  <use href="#half" transform="scale(-1,1)"/>
+</g></g></svg>

@@ -1,7 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useSite } from "@/lib/site-context";
-import afsLogo from "@/assets/afs-logo.png";
+import afsLockup from "@/assets/afs-lockup-white.svg";
 
 const NAV = [
   { to: "/", key: "nav.home" },
@@ -89,10 +89,10 @@ export function SiteHeader() {
       <header className={`site-header${scrolled ? " scrolled" : ""}`}>
         <div className="wrap hdr-inner">
           <Link to="/" className="logo">
-            <img src={afsLogo} alt="AFS International" className="logo-img" />
+            <img src={afsLockup} alt="AFS International" className="logo-lockup" width={150} height={34} />
             <div className="wordmark">
-              <b>AFS INTERNATIONAL</b>
-              <span>Automotive Fleet Services</span>
+              <b>Automotive Fleet Services</b>
+              <span>International PLC</span>
             </div>
           </Link>
           <nav className="navlinks">

@@ -4003,3 +4003,12 @@ html{scroll-behavior:smooth;}
 .how-it-works{background:linear-gradient(180deg,#fff 0%,var(--di-ice,#eef3f8) 100%);}
 .how-it-works .svc-head h2 b{color:var(--di-blue,#3b6fa0); font-weight:inherit;}
 .how-it-works .di-steps{margin-top:8px;}
+
+/* ---- Brand logo (vector) ---- */
+.logo .logo-lockup{height:34px; width:auto; display:block; flex-shrink:0;}
+.logo .wordmark{border-left:1px solid rgba(255,255,255,.22); padding-left:14px;}
+.logo .wordmark b{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:#fff;}
+.logo .wordmark span{font-size:9.5px; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.6);}
+@media (max-width:1024px){ .logo .logo-lockup{height:30px;} }
+.site-footer .brand{display:block;}
+.site-footer .brand .foot-logo{width:210px; height:auto; display:block; margin-bottom:6px;}

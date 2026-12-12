@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useSite } from "@/lib/site-context";
 import { SiteContactLinks } from "@/components/SiteContactLinks";
-import afsLogo from "@/assets/afs-logo.png";
+import afsLogoWhite from "@/assets/afs-logo-white.svg";
 
 export function SiteFooter() {
   const { t } = useSite();
@@ -11,8 +11,14 @@ export function SiteFooter() {
         <div className="foot-grid">
           <div className="foot-brand-col">
             <div className="brand">
-              <img src={afsLogo} alt="AFS International" className="logo-img" />
-              <span>AFS International</span>
+              <img
+                src={afsLogoWhite}
+                alt="AFS Automotive Fleet Services International PLC"
+                className="foot-logo"
+                width={210}
+                height={98}
+                loading="lazy"
+              />
             </div>
             <p className="foot-desc">{t("foot.desc")}</p>
             <SiteContactLinks variant="footer" />
