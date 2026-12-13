@@ -4100,3 +4100,32 @@ body:not(.dark) .hamburger span{background:#0a3d82;}
 /* Phones already have the fixed Call / Book bar at the bottom, so the
    hero buttons are hidden there (same 768px breakpoint as the bar). */
 @media (max-width:768px){ .di-hero-ctas{display:none !important;} }
+
+/* ============================================================
+   DARK MODE — sections that had a hard-coded white background
+   ============================================================ */
+body.dark .di-home .di-trusted{
+  background:
+    radial-gradient(ellipse 60% 130% at 12% -10%, rgba(123,163,208,0.14), transparent 60%),
+    linear-gradient(180deg, #121821 0%, #0a0e14 100%) !important;
+}
+body.dark .di-home .di-brands{
+  background:
+    radial-gradient(ellipse 55% 130% at 88% -10%, rgba(123,163,208,0.14), transparent 60%),
+    linear-gradient(180deg, #0a0e14 0%, #121821 100%) !important;
+}
+/* logos keep a light plate so dark logos stay readable */
+body.dark .di-home .di-trusted-logo img,
+body.dark .di-home .di-brand-logo img{
+  background:#fff; border-radius:8px; padding:4px 8px; filter:none !important; opacity:1 !important;
+}
+body.dark .di-home .di-trusted-name{color:#e8edf3;}
+body.dark .di-sol-card{background:#121821 !important; border-color:#242830 !important;}
+body.dark .di-sol-card:hover{border-color:#3b6fa0 !important;}
+body.dark .di-why2{background:#0a0e14;}
+body.dark .di-why2-item{background:#121821; border-color:#1d2430;}
+body.dark .di-why2-item:hover{background:#18202c; border-color:#2e3a4d;}
+body.dark .lead-card{background:#121821; border-color:#242830;}
+body.dark .lead-media{background:#0a0e14;}
+body.dark .how-it-works{background:linear-gradient(180deg,#0a0e14 0%,#121821 100%);}
+body.dark .di-step-ico{background:#18202c; border-color:#2e3a4d; color:#7ba3d0;}
