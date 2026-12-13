@@ -158,3 +158,18 @@ export function HeroVideo({
     />
   );
 }
+
+/** Tap / click a sliding row (logos, brands, testimonials) to pause it; tap again to resume. */
+export function useTapToPause() {
+  useEffect(() => {
+    const rows = document.querySelectorAll<HTMLElement>(
+      ".di-trusted-marquee, .di-brands-marquee, .di-voices-marquee",
+    );
+    const toggle = (e: Event) => {
+      const row = e.currentTarget as HTMLElement;
+      row.classList.toggle("is-paused");
+    };
+    rows.forEach((r) => r.addEventListener("click", toggle));
+    return () => rows.forEach((r) => r.removeEventListener("click", toggle));
+  }, []);
+}

@@ -7,7 +7,7 @@ import { TESTIMONIALS } from "@/lib/afs-testimonials";
 import { useSite } from "@/lib/site-context";
 import { SITE_EMAIL, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from "@/lib/site-contact";
 import type { CSSProperties } from "react";
-import { CountUp, HeroVideo, useScrollFx } from "@/components/home/motion";
+import { CountUp, HeroVideo, useScrollFx, useTapToPause } from "@/components/home/motion";
 import { Icon } from "@/components/home/icons";
 
 const delay = (i: number, step = 80) => ({ "--fx-d": `${i * step}ms` }) as CSSProperties;
@@ -42,6 +42,7 @@ function HomePage() {
     .split("|")
     .map((s) => s.split("::"));
   useScrollFx();
+  useTapToPause();
   return (
     <div className="di-home">
       {/* ============ Hero — polished Navy Trust direction ============ */}

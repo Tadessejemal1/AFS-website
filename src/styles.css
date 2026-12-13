@@ -2575,7 +2575,6 @@ img, video{ max-width:100%; height:auto; }
 }
 .di-trusted-logo:hover img{ opacity:1; transform:translateY(-1px); }
 .di-trusted-logo:hover .di-trusted-name{ color:var(--di-blue); }
-@media (prefers-reduced-motion: reduce){ .di-trusted-track{ animation:none; } }
 @media(max-width:640px){
   .di-trusted{ padding:64px 0 68px; }
   .di-trusted-logo{ height:44px; padding:0 22px; gap:10px; }
@@ -2614,7 +2613,6 @@ img, video{ max-width:100%; height:auto; }
   opacity:.9; transition:opacity .3s ease, transform .3s ease;
 }
 .di-brand-logo:hover img{ opacity:1; transform:translateY(-2px); }
-@media (prefers-reduced-motion: reduce){ .di-brands-track{ animation:none; } }
 @media(max-width:640px){
   .di-brands{ padding:64px 0; }
   .di-brand-logo{ height:60px; padding:0 26px; }
@@ -2643,7 +2641,6 @@ img, video{ max-width:100%; height:auto; }
 .di-voices-track{ display:flex; width:max-content; animation:marquee 48s linear infinite; }
 .di-voices:hover .di-voices-track{ animation-play-state:paused; }
 .di-voices-group{ display:flex; flex-shrink:0; }
-@media (prefers-reduced-motion: reduce){ .di-voices-track{ animation:none; } }
 .di-voice{
   position:relative; width:384px; flex-shrink:0; margin:0 14px;
   background:var(--di-paper); border:1px solid var(--di-hair);
@@ -3978,26 +3975,19 @@ html{scroll-behavior:smooth;}
 }
 .fac-video video{object-fit:cover;}
 
-/* ---- Marquees on phones ----
-   1) Touch screens keep :hover "stuck" after a tap, which paused the
-      carousels for good. Only pause on hover for real mouse pointers.
-   2) With "reduce motion" (often switched on by battery saver) the
-      carousels used to freeze with most items off-screen. Now they
-      become a finger-swipeable row instead. */
+/* ---- Logo / testimonial rows ----
+   Always slide automatically on every device (also with iPhone "Reduce
+   Motion"). Desktop: pause while the mouse is over a row. Touch: tap a
+   row to pause it, tap again to resume (.is-paused set in index.tsx). */
 @media (hover: none){
   .di-trusted:hover .di-trusted-track,
   .di-brands:hover .di-brands-track,
   .di-voices:hover .di-voices-track{ animation-play-state:running; }
 }
-@media (prefers-reduced-motion: reduce){
-  .di-trusted-marquee, .di-brands-marquee, .di-voices-marquee{
-    overflow-x:auto; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity;
-    -webkit-mask-image:none; mask-image:none; scrollbar-width:none;
-  }
-  .di-trusted-marquee::-webkit-scrollbar, .di-brands-marquee::-webkit-scrollbar, .di-voices-marquee::-webkit-scrollbar{ display:none; }
-  .di-trusted-group[aria-hidden="true"], .di-brands-group[aria-hidden="true"], .di-voices-group[aria-hidden="true"]{ display:none; }
-  .di-trusted-group > *, .di-brands-group > *, .di-voices-group > *{ scroll-snap-align:start; }
-}
+.di-trusted-marquee, .di-brands-marquee, .di-voices-marquee{cursor:pointer; -webkit-tap-highlight-color:transparent;}
+.di-trusted-marquee.is-paused .di-trusted-track,
+.di-brands-marquee.is-paused .di-brands-track,
+.di-voices-marquee.is-paused .di-voices-track{ animation-play-state:paused !important; }
 
 /* ---- How it works (Services page) ---- */
 .how-it-works{background:linear-gradient(180deg,#fff 0%,var(--di-ice,#eef3f8) 100%);}
