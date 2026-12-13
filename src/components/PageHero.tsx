@@ -14,6 +14,7 @@ export function PageHero({
   lead,
   image,
   actions = true,
+  className,
   children,
 }: {
   label: string;
@@ -22,11 +23,13 @@ export function PageHero({
   lead?: string;
   image?: string;
   actions?: boolean;
+  /** Extra class on the section, for page-specific styling. */
+  className?: string;
   children?: ReactNode;
 }) {
   const { t } = useSite();
   return (
-    <section className={`page-hero ph${image ? " ph-has-img" : ""}`}>
+    <section className={`page-hero ph${image ? " ph-has-img" : ""}${className ? ` ${className}` : ""}`}>
       {image ? (
         <div className="ph-media" aria-hidden>
           <img src={image} alt="" fetchPriority="high" decoding="async" />

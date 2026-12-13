@@ -29,6 +29,7 @@ function AboutPage() {
         accent={t("about.hero.h1b")}
         lead={t("about.hero.lead")}
         image={photos.heroAbout}
+        className="ph-about"
       />
 
       <section className="section">
@@ -103,7 +104,7 @@ function AboutPage() {
             {t("about.lead.h2")}
           </h2>
           <div className="lead-grid lead-single">
-            <article className="lead-card lead-card-wide lead-card-portrait">
+            <article className="lead-card lead-card-wide lead-card-office">
               <div className="lead-media">
                 <img
                   src={photos.generalManager}
