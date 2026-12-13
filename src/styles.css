@@ -4107,3 +4107,6 @@ body:not(.dark) .hamburger span{background:#0a3d82;}
 }
 /* Numbers card only on computers (right side of hero); hidden on tablets & phones */
 @media (max-width:1179px){ .di-hero-kpis{display:none !important;} .di-home .di-hero-content{padding-bottom:64px;} }
+/* Phones already have the fixed Call / Book bar at the bottom, so the
+   hero buttons are hidden there (same 768px breakpoint as the bar). */
+@media (max-width:768px){ .di-hero-ctas{display:none !important;} }
