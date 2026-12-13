@@ -4105,3 +4105,5 @@ body:not(.dark) .hamburger span{background:#0a3d82;}
   .hk-label{font-size:10.5px; letter-spacing:.08em;}
   .di-home .di-hero-content{padding-bottom:28px;}
 }
+/* Numbers card only on computers (right side of hero); hidden on tablets & phones */
+@media (max-width:1179px){ .di-hero-kpis{display:none !important;} .di-home .di-hero-content{padding-bottom:64px;} }
