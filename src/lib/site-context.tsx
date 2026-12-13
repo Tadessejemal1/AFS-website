@@ -224,6 +224,7 @@ const EN: Dict = {
   "about.lead.h2": "Leadership.",
   "about.gm.label": "Day-to-day operations",
   "about.gm.title": "General Manager",
+  "about.gm.name": "Tito",
   "about.gm.p":
     "Leads AFS's daily operations from the Gotera head office — workshop performance, client service and fleet-account delivery.",
   "about.lead.label": "Majority Shareholder — 80%",
@@ -675,6 +676,8 @@ const AM: Dict = {
   "about.time.r3.t": "ስትራቴጂካዊ ለውጥ",
   "about.time.r3.d": "80% የድርሻ በአቶ ዘላለም ለሚ ተገዛ፤ የአስተዳደር፣ ስርዓቶች እና EV አቅም ዘመናዊነት ይጀምራል።",
   "about.lead.h2": "አመራር።",
+  "about.gm.title": "ዋና ሥራ አስኪያጅ",
+  "about.gm.name": "ቲቶ",
   "about.lead.label": "ዋና ባለ ድርሻ — 80%",
   "about.lead.name": "አቶ ዘላለም ለሚ",
   "about.lead.p":

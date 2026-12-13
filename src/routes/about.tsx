@@ -103,13 +103,18 @@ function AboutPage() {
             {t("about.lead.h2")}
           </h2>
           <div className="lead-grid lead-single">
-            <article className="lead-card lead-card-wide">
+            <article className="lead-card lead-card-wide lead-card-portrait">
               <div className="lead-media">
-                <img src={photos.generalManager} alt={t("about.gm.title")} loading="lazy" />
+                <img
+                  src={photos.generalManager}
+                  alt={`${t("about.gm.name")} — ${t("about.gm.title")}`}
+                  loading="lazy"
+                />
               </div>
               <div className="lead-body">
                 <span className="label blue">{t("about.gm.label")}</span>
-                <h3>{t("about.gm.title")}</h3>
+                <h3>{t("about.gm.name")}</h3>
+                <p className="lead-role">{t("about.gm.title")}</p>
                 <p>{t("about.gm.p")}</p>
               </div>
             </article>
