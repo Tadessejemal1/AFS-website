@@ -4169,3 +4169,38 @@ body.dark .di-step-ico{background:#18202c; border-color:#2e3a4d; color:#7ba3d0;}
 .di-hero-kpis .hk, body.dark .di-hero-kpis .hk{border-color:transparent !important;}
 .di-hero-kpis .hk-num, body.dark .di-hero-kpis .hk-num{color:#fff; text-shadow:0 2px 6px rgba(4,10,28,.85), 0 4px 22px rgba(4,10,28,.7);}
 .di-hero-kpis .hk-label, body.dark .di-hero-kpis .hk-label{color:#fff; text-shadow:0 1px 4px rgba(4,10,28,.95), 0 2px 14px rgba(4,10,28,.8);}
+
+/* ============================================================
+   PHOTO SECTIONS — let the photos show (same idea as the hero)
+   Shade only behind the text; the rest of the photo stays clear.
+   ============================================================ */
+/* Inner-page banners (About, Services, Facilities, …) */
+.page-hero.ph.ph-has-img::before{
+  background:
+    linear-gradient(90deg, rgba(8,18,44,.84) 0%, rgba(8,18,44,.64) 34%, rgba(8,18,44,.24) 62%, rgba(8,18,44,.08) 100%),
+    linear-gradient(0deg, rgba(8,18,44,.45) 0%, transparent 35%);
+}
+.page-hero.ph.ph-has-img h1, .page-hero.ph.ph-has-img .ph-inner p,
+.page-hero.ph.ph-has-img .ph-inner nav{text-shadow:0 2px 18px rgba(4,10,28,.5);}
+
+/* Homepage photo band */
+.di-film-tint{
+  background:linear-gradient(90deg, rgba(8,18,44,.84) 0%, rgba(8,18,44,.6) 36%, rgba(8,18,44,.18) 66%, rgba(8,18,44,.05) 100%);
+}
+.di-film h2, .di-film p{text-shadow:0 2px 18px rgba(4,10,28,.5);}
+
+/* Homepage closing call-to-action: text is centred, so shade the middle */
+.di-cta-img::before{
+  background:
+    linear-gradient(0deg, rgba(8,18,44,.7) 0%, rgba(8,18,44,.3) 26%, transparent 42%),
+    radial-gradient(ellipse 60% 60% at 50% 42%, rgba(15,27,61,.72) 0%, rgba(15,27,61,.45) 60%, rgba(15,27,61,.25) 100%),
+    linear-gradient(120deg, rgba(47,95,146,.25), rgba(15,27,61,.25));
+}
+.di-cta-img h2, .di-cta-img p{text-shadow:0 2px 18px rgba(4,10,28,.55);}
+
+/* Phones: text spans the full width, so keep an even shade */
+@media (max-width:768px){
+  .page-hero.ph.ph-has-img::before{background:linear-gradient(0deg, rgba(8,18,44,.85) 0%, rgba(8,18,44,.55) 55%, rgba(8,18,44,.4) 100%);}
+  .di-film-tint{background:rgba(8,18,44,.62);}
+  .di-cta-img::before{background:rgba(15,27,61,.66);}
+}
