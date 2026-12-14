@@ -83,5 +83,4 @@ export const videos = [
     poster: `${team}/poster-bodypaint.webp`,
   },
   { src: `${base}/car%20wash.mp4`, key: "carwash", poster: photos.facWashBay },
-  { src: `${base}/compressor.mp4`, key: "compressor", poster: media.compressor },
 ] as const;

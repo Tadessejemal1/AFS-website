@@ -93,7 +93,7 @@ const SECTORS = [
   {
     k: "s1",
     num: "01",
-    image: media.storefront,
+    image: null,
     icon: govIcon,
     rev: false,
     m1v: "98.6%",
@@ -120,17 +120,17 @@ const SECTORS = [
   {
     k: "s4",
     num: "04",
-    image: media.jackStands,
+    image: null,
     icon: insIcon,
     rev: true,
     m1v: "15+",
     m2v: "< 24 hrs",
   },
-  { k: "s5", num: "05", image: media.pit, icon: corpIcon, rev: false, m1v: "1,000+", m2v: "96%" },
+  { k: "s5", num: "05", image: null, icon: corpIcon, rev: false, m1v: "1,000+", m2v: "96%" },
   {
     k: "s6",
     num: "06",
-    image: media.wasteBins,
+    image: null,
     icon: conIcon,
     rev: true,
     m1v: "12",
@@ -194,24 +194,32 @@ function ClientsPage() {
         {SECTORS.map((s) => (
           <article
             key={s.k}
-            className={`sector-article${s.rev ? " rev" : ""}`}
+            className={`sector-article${s.rev ? " rev" : ""}${s.image ? "" : " no-media"}`}
             id={`sector-${s.num}`}
           >
-            <div className="sector-media">
-              <img src={s.image} alt={t(`ind.${s.k}.tag`)} loading="lazy" />
-              <div className="grad" />
-              <div className="sector-badge">
-                {s.icon}
-                <span>{t(`ind.${s.k}.tag`)}</span>
+            {s.image ? (
+              <div className="sector-media">
+                <img src={s.image} alt={t(`ind.${s.k}.tag`)} loading="lazy" />
+                <div className="grad" />
+                <div className="sector-badge">
+                  {s.icon}
+                  <span>{t(`ind.${s.k}.tag`)}</span>
+                </div>
+                <div className="sector-numeral">{s.num}</div>
               </div>
-              <div className="sector-numeral">{s.num}</div>
-            </div>
+            ) : null}
             <div className="sector-copy">
               <div className="sector-label">
                 <span className="line" />
                 <span className="label blue">
                   {t("ind.sectorLabel")} {s.num}
                 </span>
+                {s.image ? null : (
+                  <span className="sector-chip">
+                    {s.icon}
+                    {t(`ind.${s.k}.tag`)}
+                  </span>
+                )}
               </div>
               <h2>
                 {t(`ind.${s.k}.t1`)} <b>{t(`ind.${s.k}.t2`)}</b>

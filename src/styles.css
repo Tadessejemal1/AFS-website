@@ -4230,3 +4230,16 @@ body.dark .lead-role{color:#7ba3d0;}
 @media (max-width:768px){
   .page-hero.ph.ph-has-img.ph-about::before{background:linear-gradient(0deg, rgba(8,18,44,.78) 0%, rgba(8,18,44,.48) 50%, rgba(8,18,44,.18) 100%);}
 }
+
+/* Clients: sectors without a photo — single text column */
+.sector-article.no-media{grid-template-columns:1fr;}
+.sector-article.no-media .sector-copy{max-width:860px;}
+.sector-article.no-media .sector-copy .lead{max-width:720px;}
+.sector-chip{
+  display:inline-flex; align-items:center; gap:8px; margin-left:6px; padding:6px 12px; border-radius:999px;
+  background:var(--di-ice,#e8edf3); color:var(--di-ink,#0f1b3d);
+  font-size:10.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+}
+.sector-chip svg{width:14px; height:14px; color:var(--blue,#2f5f92);}
+body.dark .sector-chip{background:#18202c; color:#e8edf3;}
+body.dark .sector-chip svg{color:#7ba3d0;}
