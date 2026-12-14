@@ -74,13 +74,14 @@ export const photos = {
 } as const;
 
 export const videos = [
-  { src: `${base}/engine.mp4`, key: "engine", poster: photos.engine },
+  { src: `${base}/engine-room.mp4`, key: "engine", poster: `${base}/engine-room.jpg` },
+  { src: `${base}/ev-diagnostics.mp4`, key: "electric", poster: `${base}/ev-diagnostics.jpg` },
+  { src: `${base}/vehicle-lift.mp4`, key: "lift", poster: `${base}/vehicle-lift.jpg` },
   {
     src: `${base}/Body%20work%20and%20painting%20room.mp4`,
     key: "bodypaint",
     poster: `${team}/poster-bodypaint.webp`,
   },
-  { src: `${base}/electric%20room.mp4`, key: "electric", poster: photos.diagnostics },
   { src: `${base}/car%20wash.mp4`, key: "carwash", poster: photos.facWashBay },
   { src: `${base}/compressor.mp4`, key: "compressor", poster: media.compressor },
 ] as const;
