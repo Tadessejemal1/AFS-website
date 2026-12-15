@@ -25,7 +25,7 @@ export const CLIENTS: ClientLogo[] = [
   { name: "Nib Insurance" },
 ];
 
-// Vehicle makes AFS is equipped to service (incl. EV makes: BYD, Geely, Tesla, Chery, Dongfeng) — shown in the home
+// Vehicle makes AFS is equipped to service (incl. EV makes: BYD, Geely, Chery, Dongfeng) — shown in the home
 // "Makes We Service" auto-scrolling band. Logos live in /public/logos/brands.
 export const SERVICE_BRANDS: ClientLogo[] = [
   { name: "Toyota", logo: "/logos/brands/toyota.png" },
@@ -37,7 +37,6 @@ export const SERVICE_BRANDS: ClientLogo[] = [
   { name: "Mitsubishi", logo: "/logos/brands/mitsubishi.png" },
   { name: "Hyundai", logo: "/logos/brands/hyundai.png" },
   { name: "Ford", logo: "/logos/brands/ford.png" },
-  { name: "Tesla", logo: "/logos/brands/tesla.svg" },
   { name: "Mercedes-Benz", logo: "/logos/brands/mercedes-benz.png" },
   { name: "Volkswagen", logo: "/logos/brands/volkswagen.png" },
   { name: "Suzuki", logo: "/logos/brands/suzuki.png" },
