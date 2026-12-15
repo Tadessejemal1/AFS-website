@@ -63,8 +63,8 @@ function HomePage() {
           <img src={media.storefront} alt="AFS operations" className="di-hero-img" />
           <HeroVideo
             className="di-hero-video"
-            src="/afs/hero-reel-v4.mp4"
-            poster="/afs/hero-reel-v4.jpg"
+            src="/afs/hero-reel-v5.mp4"
+            poster="/afs/hero-reel-v5.jpg"
           />
           <div className="di-hero-tint" />
         </div>
