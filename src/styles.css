@@ -4287,3 +4287,18 @@ body.dark .sector-chip svg{color:#7ba3d0;}
 .info-list li.info-list-social{grid-template-columns:1fr; row-gap:4px;}
 .social-links li.social-soon-note{flex-basis:100%; font-size:12px; color:var(--muted, #6b7280); margin-top:2px !important;}
 body.dark .social-links li.social-soon-note{color:rgba(242,236,217,.6);}
+
+/* ---------- About: Our People (staff grid) ---------- */
+.team-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; margin-top:36px;}
+.team-card{margin:0; background:#fff; border:1px solid var(--di-hair,#e2e8f0); border-radius:14px; overflow:hidden; box-shadow:0 20px 40px -32px rgba(15,27,61,.45); transition:transform .25s ease, box-shadow .25s ease;}
+.team-card:hover{transform:translateY(-4px); box-shadow:0 28px 50px -30px rgba(15,27,61,.5);}
+.team-photo{aspect-ratio:4/5; background:#e8edf3; overflow:hidden;}
+.team-photo img{width:100%; height:100%; object-fit:cover; object-position:center top; display:block;}
+.team-card figcaption{padding:16px 18px 18px; display:flex; flex-direction:column; gap:4px;}
+.team-card strong{font-family:'Space Grotesk',sans-serif; font-size:17px; color:var(--ink,#0f1b3d);}
+.team-card figcaption span{font-size:13.5px; color:var(--di-muted,#5b6b83);}
+@media (max-width:1024px){ .team-grid{grid-template-columns:repeat(3,minmax(0,1fr));} }
+@media (max-width:640px){ .team-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;} .team-card figcaption{padding:12px 12px 14px;} .team-card strong{font-size:15px;} }
+body.dark .team-card{background:#111c33; border-color:rgba(242,236,217,.1);}
+body.dark .team-card strong{color:#f2ecd9;}
+body.dark .team-card figcaption span{color:rgba(242,236,217,.65);}

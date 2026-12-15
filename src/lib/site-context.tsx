@@ -222,6 +222,11 @@ const EN: Dict = {
   "about.time.r3.d":
     "80% of shares acquired by Ato Zelalem Lemi; modernization of governance, systems, and EV capability begins.",
   "about.lead.h2": "Leadership.",
+  "about.team.label": "Our People",
+  "about.team.h2a": "The team behind",
+  "about.team.h2b": "every job.",
+  "about.team.p":
+    "Skilled technicians, engineers and service staff who keep Ethiopia's institutional fleets on the road.",
   "about.gm.label": "Day-to-day operations",
   "about.gm.title": "General Manager",
   "about.gm.name": "Tito",
@@ -698,6 +703,11 @@ const AM: Dict = {
   "about.time.r3.t": "ስትራቴጂካዊ ለውጥ",
   "about.time.r3.d": "80% የድርሻ በአቶ ዘላለም ለሚ ተገዛ፤ የአስተዳደር፣ ስርዓቶች እና EV አቅም ዘመናዊነት ይጀምራል።",
   "about.lead.h2": "አመራር።",
+  "about.team.label": "ሰራተኞቻችን",
+  "about.team.h2a": "ከእያንዳንዱ ሥራ ጀርባ",
+  "about.team.h2b": "ያለው ቡድን።",
+  "about.team.p":
+    "የኢትዮጵያን ተቋማዊ ተሽከርካሪዎች በመንገድ ላይ የሚያቆዩ የተካኑ ቴክኒሻኖች፣ መሐንዲሶች እና የአገልግሎት ሰራተኞች።",
   "about.gm.title": "ዋና ሥራ አስኪያጅ",
   "about.gm.name": "ቲቶ",
   "about.lead.label": "ዋና ባለ ድርሻ — 80%",
