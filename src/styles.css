@@ -4266,3 +4266,7 @@ body.dark .sector-chip svg{color:#7ba3d0;}
 .info-list .social-links li{display:block; grid-template-columns:none; border:0 !important; padding:0 !important; margin:0; min-height:0;}
 .info-list .social-links li::before, .info-list .social-links li::after{content:none !important;}
 .info-list-social{align-items:start;}
+
+/* Services sections: leave room for the fixed header when jumped to from the homepage */
+.media-teaser[id]{scroll-margin-top:96px;}
+@media (max-width:768px){ .media-teaser[id]{scroll-margin-top:76px;} }

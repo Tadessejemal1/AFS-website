@@ -39,10 +39,10 @@ export function SiteFooter() {
           <div className="foot-links-col">
             <h5>{t("foot.services")}</h5>
             <ul>
-              <li><Link to="/services">{t("foot.link.fleet")}</Link></li>
-              <li><Link to="/services">{t("foot.link.ev")}</Link></li>
+              <li><Link to="/services" hash="fleet-management">{t("foot.link.fleet")}</Link></li>
+              <li><Link to="/services" hash="ev-service">{t("foot.link.ev")}</Link></li>
               <li><Link to="/facilities">{t("foot.link.facilities")}</Link></li>
-              <li><Link to="/services">{t("home.svc.08.t")}</Link></li>
+              <li><Link to="/services" hash="roadside-assistance">{t("home.svc.08.t")}</Link></li>
             </ul>
           </div>
 

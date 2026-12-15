@@ -12,6 +12,18 @@ import { Icon } from "@/components/home/icons";
 
 const delay = (i: number, step = 80) => ({ "--fx-d": `${i * step}ms` }) as CSSProperties;
 
+// Services page section each homepage card opens, in the order of home.svc.01–08.
+const SERVICE_ANCHORS = [
+  "preventive-maintenance",
+  "repairs",
+  "engine-overhaul",
+  "diagnostics",
+  "ev-service",
+  "body-paint",
+  "spare-parts",
+  "roadside-assistance",
+];
+
 // Real AFS photos for each service line, in the same order as home.svc.01–08.
 const SERVICE_IMAGES = [
   photos.preventive,
@@ -153,6 +165,7 @@ function HomePage() {
             <Link
               key={n}
               to="/services"
+              hash={SERVICE_ANCHORS[i]}
               className="di-sol-tile di-sol-card fx"
               style={delay(i % 4)}
             >
