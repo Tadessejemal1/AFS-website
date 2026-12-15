@@ -511,6 +511,7 @@ const EN: Dict = {
   "foot.desc":
     "Ethiopia's premier automotive fleet management and technical service provider since 1999.",
   "foot.company": "Company",
+  "con.info.social": "Message us",
   "foot.services": "Services",
   "foot.contact": "Contact",
   "foot.link.about": "About",
@@ -951,6 +952,7 @@ const AM: Dict = {
   // Footer
   "foot.desc": "ከ1999 ጀምሮ የኢትዮጵያ ቀዳሚ የተሽከርካሪ ፍሊት አስተዳደር እና ቴክኒካል አገልግሎት አቅራቢ።",
   "foot.company": "ኩባንያ",
+  "con.info.social": "መልዕክት ይላኩልን",
   "foot.services": "አገልግሎቶች",
   "foot.contact": "ያግኙን",
   "foot.link.about": "ስለ እኛ",

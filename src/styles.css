@@ -4243,3 +4243,26 @@ body.dark .lead-role{color:#7ba3d0;}
 .sector-chip svg{width:14px; height:14px; color:var(--blue,#2f5f92);}
 body.dark .sector-chip{background:#18202c; color:#e8edf3;}
 body.dark .sector-chip svg{color:#7ba3d0;}
+
+/* ---- Social media links ---- */
+.social-links{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:10px;}
+.social-links a{display:inline-flex; align-items:center; justify-content:center; text-decoration:none; transition:transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;}
+.social-links a:hover{transform:translateY(-2px);}
+/* Contact page: labelled pills in brand colours */
+.social-buttons a{gap:8px; padding:9px 14px; border-radius:999px; font-size:14px; font-weight:600; color:#fff; background:#2f5f92;}
+.social-buttons .social-telegram{background:#229ED9;}
+.social-buttons .social-whatsapp{background:#25D366;}
+.social-buttons .social-facebook{background:#1877F2;}
+.social-buttons .social-instagram{background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF);}
+.social-buttons .social-tiktok{background:#111;}
+.social-buttons .social-linkedin{background:#0A66C2;}
+.social-buttons .social-youtube{background:#FF0000;}
+.info-list-social .social-links{margin-top:6px;}
+/* Footer: round outline icons */
+.social-icons{margin-top:18px;}
+.social-icons a{width:40px; height:40px; border-radius:50%; color:#fff; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.06);}
+.social-icons a:hover{background:#fff; color:#0f1b3d; border-color:#fff;}
+.info-list .social-links{display:flex; flex-wrap:wrap; gap:8px;}
+.info-list .social-links li{display:block; grid-template-columns:none; border:0 !important; padding:0 !important; margin:0; min-height:0;}
+.info-list .social-links li::before, .info-list .social-links li::after{content:none !important;}
+.info-list-social{align-items:start;}

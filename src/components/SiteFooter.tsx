@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useSite } from "@/lib/site-context";
 import { SiteContactLinks } from "@/components/SiteContactLinks";
+import { SocialLinks } from "@/components/SocialLinks";
 import afsLogoWhite from "@/assets/afs-logo-white.svg";
 
 export function SiteFooter() {
@@ -22,6 +23,7 @@ export function SiteFooter() {
             </div>
             <p className="foot-desc">{t("foot.desc")}</p>
             <SiteContactLinks variant="footer" />
+            <SocialLinks variant="icons" />
           </div>
 
           <div className="foot-links-col">
