@@ -1,3 +1,4 @@
+import { useSite } from "@/lib/site-context";
 import type { ReactNode } from "react";
 import { SOCIAL_LINKS } from "@/lib/site-contact";
 
@@ -88,42 +89,55 @@ function hrefFor(key: Key, value: string): string {
   return value;
 }
 
-/** Only platforms that have a link in SOCIAL_LINKS. */
+/** Every platform; href is null until its link is filled in SOCIAL_LINKS. */
 export function socialEntries() {
-  return (Object.keys(SOCIAL_LINKS) as Key[])
-    .filter((k) => SOCIAL_LINKS[k].trim() !== "")
-    .map((k) => ({
-      key: k,
-      href: hrefFor(k, SOCIAL_LINKS[k].trim()),
-      label: LABELS[k],
-      icon: ICONS[k],
-    }));
+  return (Object.keys(SOCIAL_LINKS) as Key[]).map((k) => {
+    const v = SOCIAL_LINKS[k].trim();
+    return { key: k, href: v ? hrefFor(k, v) : null, label: LABELS[k], icon: ICONS[k] };
+  });
 }
 
 /**
  * AFS social media links. "buttons" = labelled pills (Contact page),
- * "icons" = round icon buttons (footer). Renders nothing until a link is set.
+ * "icons" = round icon buttons (footer). A platform without a link yet is
+ * shown faded and not clickable, with a "coming soon" note under the buttons.
  */
 export function SocialLinks({ variant }: { variant: "buttons" | "icons" }) {
-  const items = socialEntries();
-  if (items.length === 0) return null;
+  const { t } = useSite();
+  const soon = t("social.soon");
+  // Platforms that already have a link come first.
+  const items = socialEntries().sort((a, b) => Number(!a.href) - Number(!b.href));
   return (
     <ul className={`social-links social-${variant}`}>
       {items.map((s) => (
         <li key={s.key}>
-          <a
-            href={s.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`social-${s.key}`}
-            aria-label={variant === "icons" ? `AFS on ${s.label}` : undefined}
-            title={variant === "icons" ? s.label : undefined}
-          >
-            {s.icon}
-            {variant === "buttons" ? <span>{s.label}</span> : null}
-          </a>
+          {s.href ? (
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`social-${s.key}`}
+              aria-label={variant === "icons" ? `AFS on ${s.label}` : undefined}
+              title={variant === "icons" ? s.label : undefined}
+            >
+              {s.icon}
+              {variant === "buttons" ? <span>{s.label}</span> : null}
+            </a>
+          ) : (
+            <span
+              className={`social-${s.key} is-soon`}
+              aria-label={`AFS on ${s.label} — ${soon}`}
+              title={`${s.label} — ${soon}`}
+            >
+              {s.icon}
+              {variant === "buttons" ? <span>{s.label}</span> : null}
+            </span>
+          )}
         </li>
       ))}
+      {variant === "buttons" && items.some((s) => !s.href) ? (
+        <li className="social-soon-note">{t("social.soonNote")}</li>
+      ) : null}
     </ul>
   );
 }

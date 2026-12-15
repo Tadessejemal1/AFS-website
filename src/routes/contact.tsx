@@ -6,7 +6,7 @@ import { useSite } from "@/lib/site-context";
 import { InspectionScheduler, type SchedulerValue } from "@/components/InspectionScheduler";
 import { sendLeadEmail } from "@/lib/email";
 import { SITE_EMAIL } from "@/lib/site-contact";
-import { SocialLinks, socialEntries } from "@/components/SocialLinks";
+import { SocialLinks } from "@/components/SocialLinks";
 import { SiteContactLinks } from "@/components/SiteContactLinks";
 
 export const Route = createFileRoute("/contact")({
@@ -145,12 +145,10 @@ function ContactPage() {
                 <span className="ikey">{t("con.info.reach")}</span>
                 <SiteContactLinks variant="contact" />
               </li>
-              {socialEntries().length > 0 ? (
-                <li className="info-list-social">
-                  <span className="ikey">{t("con.info.social")}</span>
-                  <SocialLinks variant="buttons" />
-                </li>
-              ) : null}
+              <li className="info-list-social">
+                <span className="ikey">{t("con.info.social")}</span>
+                <SocialLinks variant="buttons" />
+              </li>
               <li>
                 <span className="ikey">{t("con.info.hours")}</span>
                 <span className="ival">{t("con.info.hoursV")}</span>
