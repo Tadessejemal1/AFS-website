@@ -26,7 +26,7 @@ const ROWS = [
   { k: "r3", id: "repairs", image: photos.svcRepairs },
   { k: "r7", id: "engine-overhaul", image: photos.roomEngine },
   { k: "r4", id: "diagnostics", image: photos.diagnostics },
-  { k: "r6", id: "ev-service", image: img.ev },
+  { k: "r6", id: "ev-service", image: img.evCenter },
   { k: "r5", id: "body-paint", image: photos.svcBodyPaint },
   { k: "r8", id: "spare-parts", image: photos.spareParts },
   { k: "r9", id: "roadside-assistance", image: media.area },
