@@ -24,5 +24,5 @@ export const TEAM_MEMBERS: TeamMember[] = [
 
 /** Wide group photo at the top of "Our People" (set to null to hide it). */
 export const TEAM_PHOTO: { src: string } | null = {
-  src: "/afs/staff/team-workshop-7.webp",
+  src: "/afs/staff/team-workshop-7e.webp",
 };
