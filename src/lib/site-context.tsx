@@ -223,6 +223,7 @@ const EN: Dict = {
     "80% of shares acquired by Ato Zelalem Lemi; modernization of governance, systems, and EV capability begins.",
   "about.lead.h2": "Leadership.",
   "about.team.label": "Our People",
+  "about.team.photoCap": "Our workshop technicians at AFS, Gotera — Addis Ababa.",
   "about.team.h2a": "The team behind",
   "about.team.h2b": "every job.",
   "about.team.p":
@@ -704,6 +705,7 @@ const AM: Dict = {
   "about.time.r3.d": "80% የድርሻ በአቶ ዘላለም ለሚ ተገዛ፤ የአስተዳደር፣ ስርዓቶች እና EV አቅም ዘመናዊነት ይጀምራል።",
   "about.lead.h2": "አመራር።",
   "about.team.label": "ሰራተኞቻችን",
+  "about.team.photoCap": "የAFS አውደ ጥገና ቴክኒሻኖቻችን፣ ጎተራ — አዲስ አበባ።",
   "about.team.h2a": "ከእያንዳንዱ ሥራ ጀርባ",
   "about.team.h2b": "ያለው ቡድን።",
   "about.team.p":

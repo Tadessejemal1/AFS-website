@@ -4302,3 +4302,7 @@ body.dark .social-links li.social-soon-note{color:rgba(242,236,217,.6);}
 body.dark .team-card{background:#111c33; border-color:rgba(242,236,217,.1);}
 body.dark .team-card strong{color:#f2ecd9;}
 body.dark .team-card figcaption span{color:rgba(242,236,217,.65);}
+.team-group{margin:36px 0 0; border-radius:18px; overflow:hidden; position:relative; box-shadow:0 30px 60px -40px rgba(15,27,61,.55);}
+.team-group img{display:block; width:100%; aspect-ratio:16/9; object-fit:cover; object-position:center 45%;}
+.team-group figcaption{position:absolute; left:0; right:0; bottom:0; padding:40px 24px 16px; color:#fff; font-size:14px; letter-spacing:.01em; background:linear-gradient(to top, rgba(10,20,48,.7), rgba(10,20,48,0));}
+@media (max-width:640px){ .team-group{border-radius:12px; margin-top:24px;} .team-group figcaption{font-size:12.5px; padding:28px 14px 10px;} }

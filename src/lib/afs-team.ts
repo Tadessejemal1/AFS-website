@@ -7,7 +7,8 @@
  *   2. Add a line below with their name, job title and photo path.
  *      nameAm / roleAm are optional Amharic versions.
  *
- * The section stays hidden until at least one person is listed.
+ * TEAM_PHOTO is the wide group photo shown at the top of the section.
+ * The section stays hidden only if there is no group photo and nobody listed.
  */
 export type TeamMember = {
   name: string;
@@ -20,3 +21,8 @@ export type TeamMember = {
 export const TEAM_MEMBERS: TeamMember[] = [
   // { name: "Full Name", role: "Senior Technician", photo: "/afs/staff/full-name.webp" },
 ];
+
+/** Wide group photo at the top of "Our People" (set to null to hide it). */
+export const TEAM_PHOTO: { src: string } | null = {
+  src: "/afs/staff/team-workshop.webp",
+};

@@ -3,7 +3,7 @@ import { PageHero } from "@/components/PageHero";
 import { media, photos } from "@/lib/afs-media";
 import { pageHead } from "@/lib/seo";
 import { useSite } from "@/lib/site-context";
-import { TEAM_MEMBERS } from "@/lib/afs-team";
+import { TEAM_MEMBERS, TEAM_PHOTO } from "@/lib/afs-team";
 import organogram from "@/assets/afs-organogram.jpg";
 
 export const Route = createFileRoute("/about")({
@@ -20,10 +20,10 @@ export const Route = createFileRoute("/about")({
 
 const PILLARS = ["01", "02", "03", "04", "05", "06"] as const;
 
-/** "Our People" staff grid; hidden until TEAM_MEMBERS has someone in it. */
+/** "Our People": group photo plus optional staff cards; hidden if both are empty. */
 function TeamSection() {
   const { t, lang } = useSite();
-  if (TEAM_MEMBERS.length === 0) return null;
+  if (!TEAM_PHOTO && TEAM_MEMBERS.length === 0) return null;
   return (
     <section className="section off team-section" id="team">
       <div className="wrap">
@@ -34,23 +34,36 @@ function TeamSection() {
           </h2>
           <p>{t("about.team.p")}</p>
         </div>
-        <div className="team-grid">
-          {TEAM_MEMBERS.map((m) => {
-            const name = (lang === "am" && m.nameAm) || m.name;
-            const role = (lang === "am" && m.roleAm) || m.role;
-            return (
-              <figure className="team-card" key={m.photo}>
-                <div className="team-photo">
-                  <img src={m.photo} alt={`${name} — ${role}`} loading="lazy" decoding="async" />
-                </div>
-                <figcaption>
-                  <strong>{name}</strong>
-                  <span>{role}</span>
-                </figcaption>
-              </figure>
-            );
-          })}
-        </div>
+        {TEAM_PHOTO ? (
+          <figure className="team-group">
+            <img
+              src={TEAM_PHOTO.src}
+              alt={t("about.team.photoCap")}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{t("about.team.photoCap")}</figcaption>
+          </figure>
+        ) : null}
+        {TEAM_MEMBERS.length > 0 ? (
+          <div className="team-grid">
+            {TEAM_MEMBERS.map((m) => {
+              const name = (lang === "am" && m.nameAm) || m.name;
+              const role = (lang === "am" && m.roleAm) || m.role;
+              return (
+                <figure className="team-card" key={m.photo}>
+                  <div className="team-photo">
+                    <img src={m.photo} alt={`${name} — ${role}`} loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption>
+                    <strong>{name}</strong>
+                    <span>{role}</span>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        ) : null}
       </div>
     </section>
   );
