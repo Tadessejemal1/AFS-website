@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
+import { Icon } from "@/components/home/icons";
 import { media, photos } from "@/lib/afs-media";
 import { pageHead } from "@/lib/seo";
 import { useSite } from "@/lib/site-context";
@@ -20,82 +21,71 @@ export const Route = createFileRoute("/about")({
 
 const PILLARS = ["01", "02", "03", "04", "05", "06"] as const;
 
-// The organogram as text (from the February 2026 chart), shown on small screens
-// where the chart image is too small to read. "A > B > C" is a reporting line.
-const ORG_TOP = [
-  "Managing Director",
-  "Internal Auditor (reports to the Managing Director)",
-  "General Manager",
-  "IT Head · Executive Secretary (report to the General Manager)",
-];
-const ORG_DEPTS: { head: string; lines: string[] }[] = [
-  {
-    head: "Technical Manager",
-    lines: [
-      "Tools Room",
-      "Customer Service Supervisor > Service Advisors > Warranty & Billing Officer > Time Keeper",
-      "Service Section Head (FOC) > Foreman > Senior Mechanics > Junior Mechanics",
-      "Electrical & Diagnostic Section Head > Diagnostic Technician > Senior Electrician > Junior Electricians",
-      "Body & Painting Section Head > Senior Body Painter > Junior Body Painter > Junior Panel Beaters",
-      "Car Cleaning / Polishing Section Head > Denter > Sanding & Polishing > Car Wash",
-    ],
-  },
-  {
-    head: "Spare Parts & Logistics Manager",
-    lines: ["Spare Parts Supervisor > Tire & Battery Sales Officer > Store Keeper > Part Picker"],
-  },
-  {
-    head: "Marketing Manager",
-    lines: [
-      "Tender Sales & Marketing Officer > Senior Sales Officer",
-      "Digital Marketing & Media Officer",
-    ],
-  },
-  {
-    head: "Finance & Administration Manager",
-    lines: [
-      "Senior Accountant > A/R Officer > Junior Accountants",
-      "Procurement Liaison Officer",
-      "Property Administration > Cashier",
-    ],
-  },
-  {
-    head: "HR & General Service Manager",
-    lines: ["HR Officer", "General Service Officer > Drivers · Janitors · Guards"],
-  },
-];
+const ORG_DEPTS = [
+  { n: "1", icon: "tool" },
+  { n: "2", icon: "layers" },
+  { n: "3", icon: "award" },
+  { n: "4", icon: "shield" },
+  { n: "5", icon: "users" },
+] as const;
 
-/** Readable, tap-to-expand version of the organogram for phones. */
-function OrgList() {
+/** "How we're organized": leadership + five departments; full chart behind a link. */
+function OrgSection() {
+  const { t } = useSite();
   return (
-    <div className="org-list" aria-label="Organogram by department">
-      <ol className="org-top">
-        {ORG_TOP.map((x) => (
-          <li key={x}>{x}</li>
-        ))}
-      </ol>
-      {ORG_DEPTS.map((d) => (
-        <details key={d.head}>
-          <summary>{d.head}</summary>
-          <ul>
-            {d.lines.map((line) => (
-              <li key={line}>
-                {line.split(" > ").map((step, i) => (
-                  <span key={step} className="org-step">
-                    {i > 0 ? (
-                      <span className="org-arrow" aria-hidden="true">
-                        ↳
-                      </span>
-                    ) : null}
-                    {step}
-                  </span>
-                ))}
-              </li>
-            ))}
+    <section className="section org-section">
+      <div className="wrap">
+        <div className="svc-head">
+          <span className="label blue">{t("org.label")}</span>
+          <h2>
+            {t("org.h2a")} <b>{t("org.h2b")}</b>
+          </h2>
+          <p>{t("org.p")}</p>
+        </div>
+
+        <div className="org-lead">
+          <div className="org-lead-box">
+            <span className="org-lead-k">01</span>
+            <strong>{t("org.md")}</strong>
+          </div>
+          <span className="org-lead-line" aria-hidden="true" />
+          <div className="org-lead-box is-gm">
+            <span className="org-lead-k">02</span>
+            <strong>{t("org.gm")}</strong>
+          </div>
+          <ul className="org-support" aria-label={t("org.supportLabel")}>
+            {t("org.support")
+              .split("|")
+              .map((x) => (
+                <li key={x}>{x}</li>
+              ))}
           </ul>
-        </details>
-      ))}
-    </div>
+        </div>
+
+        <div className="org-depts">
+          {ORG_DEPTS.map((d) => (
+            <article className="org-dept" key={d.n}>
+              <span className="org-dept-icon">
+                <Icon name={d.icon} size={22} />
+              </span>
+              <h3>{t(`org.d${d.n}.t`)}</h3>
+              <p>{t(`org.d${d.n}.p`)}</p>
+              <ul>
+                {t(`org.d${d.n}.s`)
+                  .split("|")
+                  .map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+
+        <a className="org-full" href={organogram} target="_blank" rel="noopener noreferrer">
+          {t("org.full")} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
   );
 }
 
@@ -275,41 +265,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <div className="sec-head" style={{ marginBottom: 32 }}>
-            <span className="label blue">Organization</span>
-            <h2 style={{ fontSize: "clamp(28px,3vw,42px)" }}>
-              Our <b>Organogram</b>
-            </h2>
-            <p>
-              A clear structure supporting excellence across technical, commercial and support
-              functions — updated February 2026.
-            </p>
-          </div>
-          <figure className="organogram">
-            <div className="organogram-scroll">
-              <a
-                href={organogram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open full-size organogram"
-              >
-                <img
-                  src={organogram}
-                  alt="AFS Automotive Fleet Services International PLC — Organogram, February 2026"
-                  loading="lazy"
-                />
-              </a>
-            </div>
-            <figcaption>
-              <span className="hint-mobile">Tap the chart to open it full size and zoom</span>
-              <span className="hint-desktop">Driven by Excellence — Committed to Service</span>
-            </figcaption>
-          </figure>
-          <OrgList />
-        </div>
-      </section>
+      <OrgSection />
     </>
   );
 }
