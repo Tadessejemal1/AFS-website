@@ -20,6 +20,85 @@ export const Route = createFileRoute("/about")({
 
 const PILLARS = ["01", "02", "03", "04", "05", "06"] as const;
 
+// The organogram as text (from the February 2026 chart), shown on small screens
+// where the chart image is too small to read. "A > B > C" is a reporting line.
+const ORG_TOP = [
+  "Managing Director",
+  "Internal Auditor (reports to the Managing Director)",
+  "General Manager",
+  "IT Head · Executive Secretary (report to the General Manager)",
+];
+const ORG_DEPTS: { head: string; lines: string[] }[] = [
+  {
+    head: "Technical Manager",
+    lines: [
+      "Tools Room",
+      "Customer Service Supervisor > Service Advisors > Warranty & Billing Officer > Time Keeper",
+      "Service Section Head (FOC) > Foreman > Senior Mechanics > Junior Mechanics",
+      "Electrical & Diagnostic Section Head > Diagnostic Technician > Senior Electrician > Junior Electricians",
+      "Body & Painting Section Head > Senior Body Painter > Junior Body Painter > Junior Panel Beaters",
+      "Car Cleaning / Polishing Section Head > Denter > Sanding & Polishing > Car Wash",
+    ],
+  },
+  {
+    head: "Spare Parts & Logistics Manager",
+    lines: ["Spare Parts Supervisor > Tire & Battery Sales Officer > Store Keeper > Part Picker"],
+  },
+  {
+    head: "Marketing Manager",
+    lines: [
+      "Tender Sales & Marketing Officer > Senior Sales Officer",
+      "Digital Marketing & Media Officer",
+    ],
+  },
+  {
+    head: "Finance & Administration Manager",
+    lines: [
+      "Senior Accountant > A/R Officer > Junior Accountants",
+      "Procurement Liaison Officer",
+      "Property Administration > Cashier",
+    ],
+  },
+  {
+    head: "HR & General Service Manager",
+    lines: ["HR Officer", "General Service Officer > Drivers · Janitors · Guards"],
+  },
+];
+
+/** Readable, tap-to-expand version of the organogram for phones. */
+function OrgList() {
+  return (
+    <div className="org-list" aria-label="Organogram by department">
+      <ol className="org-top">
+        {ORG_TOP.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ol>
+      {ORG_DEPTS.map((d) => (
+        <details key={d.head}>
+          <summary>{d.head}</summary>
+          <ul>
+            {d.lines.map((line) => (
+              <li key={line}>
+                {line.split(" > ").map((step, i) => (
+                  <span key={step} className="org-step">
+                    {i > 0 ? (
+                      <span className="org-arrow" aria-hidden="true">
+                        ↳
+                      </span>
+                    ) : null}
+                    {step}
+                  </span>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </div>
+  );
+}
+
 /** "Our People": group photo plus optional staff cards; hidden if both are empty. */
 function TeamSection() {
   const { t, lang } = useSite();
@@ -224,12 +303,11 @@ function AboutPage() {
               </a>
             </div>
             <figcaption>
-              <span className="hint-mobile">
-                Pinch or scroll to explore · tap to open full size
-              </span>
+              <span className="hint-mobile">Tap the chart to open it full size and zoom</span>
               <span className="hint-desktop">Driven by Excellence — Committed to Service</span>
             </figcaption>
           </figure>
+          <OrgList />
         </div>
       </section>
     </>

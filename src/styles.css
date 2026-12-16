@@ -4306,3 +4306,33 @@ body.dark .team-card figcaption span{color:rgba(242,236,217,.65);}
 .team-group img{display:block; width:100%; aspect-ratio:16/9; object-fit:cover; object-position:center 45%;}
 .team-group figcaption{position:absolute; left:0; right:0; bottom:0; padding:40px 24px 16px; color:#fff; font-size:14px; letter-spacing:.01em; background:linear-gradient(to top, rgba(10,20,48,.7), rgba(10,20,48,0));}
 @media (max-width:640px){ .team-group{border-radius:12px; margin-top:24px;} .team-group figcaption{font-size:12.5px; padding:28px 14px 10px;} }
+
+/* Organogram on small screens: whole chart fits, plus a readable list */
+.org-list{display:none;}
+@media (max-width: 900px){
+  .organogram-scroll{overflow:visible;}
+  .organogram-scroll img, .organogram-scroll img[src]{width:100% !important; min-width:0 !important; max-width:100% !important;}
+  .org-list{display:block; margin-top:22px;}
+  .org-top{list-style:none; margin:0 0 14px; padding:14px 16px; border-radius:12px; background:#0f1b3d; color:#fff; display:grid; gap:6px;}
+  .org-top li{font-size:14px; line-height:1.45; padding-left:14px; position:relative;}
+  .org-top li::before{content:""; position:absolute; left:0; top:.6em; width:6px; height:6px; border-radius:50%; background:#7ba3d0;}
+  .org-top li:nth-child(odd){font-weight:700;}
+  .org-list details{border:1px solid rgba(20,32,64,.12); border-radius:12px; background:#fff; margin-bottom:10px; overflow:hidden;}
+  .org-list summary{cursor:pointer; list-style:none; padding:14px 44px 14px 16px; font-weight:700; color:#0f1b3d; position:relative; font-size:15px;}
+  .org-list summary::-webkit-details-marker{display:none;}
+  .org-list summary::after{content:"+"; position:absolute; right:16px; top:50%; transform:translateY(-50%); font-size:20px; color:#2f5f92; font-weight:400;}
+  .org-list details[open] summary::after{content:"–";}
+  .org-list details[open] summary{border-bottom:1px solid rgba(20,32,64,.08); background:#f4f7fb;}
+  .org-list ul{list-style:none; margin:0; padding:10px 16px 14px; display:grid; gap:10px;}
+  .org-list ul li{font-size:13.5px; line-height:1.5; color:#334155; display:flex; flex-direction:column; gap:2px; padding-bottom:10px; border-bottom:1px dashed rgba(20,32,64,.1);}
+  .org-list ul li:last-child{border-bottom:0; padding-bottom:0;}
+  .org-step{display:block;}
+  .org-step:first-child{font-weight:600; color:#0f1b3d;}
+  .org-arrow{color:#2f5f92; margin-right:6px;}
+  .org-step:nth-child(2){padding-left:10px;} .org-step:nth-child(3){padding-left:20px;} .org-step:nth-child(4){padding-left:30px;}
+  body.dark .org-list details{background:#111c33; border-color:rgba(242,236,217,.12);}
+  body.dark .org-list summary{color:#f2ecd9;}
+  body.dark .org-list details[open] summary{background:#16233f; border-color:rgba(242,236,217,.1);}
+  body.dark .org-list ul li{color:rgba(242,236,217,.75); border-color:rgba(242,236,217,.12);}
+  body.dark .org-step:first-child{color:#f2ecd9;}
+}
