@@ -71,6 +71,7 @@ export const photos = {
   svcBodyPaint: `${team}/svc-body-paint.webp`,
   roomTools: `${team}/room-tools.webp`,
   roomEngine: `${team}/room-engine.webp`,
+  heroLegal: `${team}/hero-legal-wall3.webp`,
 } as const;
 
 export const videos = [

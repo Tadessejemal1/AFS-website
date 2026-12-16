@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
-import { media } from "@/lib/afs-media";
+import { media, photos } from "@/lib/afs-media";
 import { pageHead } from "@/lib/seo";
 import { useMemo, useState } from "react";
 import { AWARD_DOCUMENTS, LEGAL_DOCUMENTS } from "@/lib/afs-legal";
@@ -149,7 +149,7 @@ function DocumentsPage() {
         title={t("docs.hero.h1a")}
         accent={t("docs.hero.h1b")}
         lead={t("docs.hero.lead")}
-        image={media.officeDesk}
+        image={photos.heroLegal}
       />
 
       {sections.map((section, si) => (
