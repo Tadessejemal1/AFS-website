@@ -8,7 +8,7 @@ export const SITE_PHONE_TEL = "+251911527800";
  * WhatsApp: the number in international format, digits only (e.g. "251911527800").
  */
 export const SOCIAL_LINKS = {
-  telegram: "", // e.g. "https://t.me/afsinternational"
+  telegram: "https://t.me/+251911527800", // AFS main line 0911527800 (Telegram by phone)
   whatsapp: "251911527800", // AFS main line 0911527800
   facebook: "", // e.g. "https://www.facebook.com/afsinternational"
   instagram: "", // e.g. "https://www.instagram.com/afsinternational"
