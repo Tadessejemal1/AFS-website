@@ -4383,3 +4383,47 @@ body.dark .org-full{color:#9fc0e4; border-color:rgba(123,163,208,.4);}
 @media (max-width:900px){ .team-moment{grid-template-columns:1fr; gap:20px; margin-top:28px;} .team-moment-photo{border-radius:12px;} }
 body.dark .team-moment-copy h3{color:#f2ecd9;}
 body.dark .team-moment-copy p{color:rgba(242,236,217,.7);}
+
+/* ---------- About: Vision, Mission & Core Values ---------- */
+.story-solo{grid-template-columns:1fr; max-width:860px;}
+.mvv{background:radial-gradient(1200px 500px at 85% -10%, rgba(47,95,146,.55), transparent 60%), linear-gradient(180deg,#0b1533,#0f1b3d); color:#fff; position:relative; overflow:hidden;}
+.mvv::after{content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size:22px 22px; pointer-events:none; mask-image:linear-gradient(180deg,#000,transparent 70%);}
+.mvv .wrap{position:relative; z-index:1;}
+.mvv-head{text-align:center; margin-bottom:40px;}
+.mvv-head .label{color:#9fc0e4;}
+.mvv-head h2{color:#fff; font-size:clamp(30px,3.4vw,46px); margin-top:10px;}
+.mvv-head h2 b{color:#7ba3d0;}
+.mvv-kicker{display:inline-block; font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#9fc0e4;}
+.mvv-vision{display:grid; grid-template-columns:auto 1fr auto; gap:28px; align-items:center; padding:34px 36px; border-radius:20px; background:linear-gradient(120deg,#2f5f92,#1d3f6e 60%,#16305a); border:1px solid rgba(255,255,255,.14); box-shadow:0 40px 80px -40px rgba(0,0,0,.6);}
+.mvv-vision-icon{width:60px; height:60px; border-radius:16px; display:grid; place-items:center; background:rgba(255,255,255,.12); color:#fff;}
+.mvv-vision-body p{margin:8px 0 0; font-size:clamp(17px,1.6vw,21px); line-height:1.55; color:#fff; font-weight:400;}
+.mvv-year{text-align:center; padding:14px 20px; border-left:1px solid rgba(255,255,255,.2);}
+.mvv-year strong{display:block; font-family:'Space Grotesk',sans-serif; font-size:46px; line-height:1; letter-spacing:-.02em; color:#fff;}
+.mvv-year span{display:block; margin-top:6px; font-size:11.5px; color:#cfe0f3; letter-spacing:.04em;}
+.mvv-sub{display:flex; align-items:center; gap:16px; margin:48px 0 20px;}
+.mvv-sub::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,rgba(159,192,228,.45),transparent);}
+.mvv-mission{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px;}
+.mvv-card{padding:26px 24px; border-radius:18px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); backdrop-filter:blur(6px); transition:transform .25s ease, background .25s ease, border-color .25s ease;}
+.mvv-card:hover{transform:translateY(-4px); background:rgba(255,255,255,.08); border-color:rgba(123,163,208,.5);}
+.mvv-card-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
+.mvv-card-icon{width:48px; height:48px; border-radius:14px; display:grid; place-items:center; background:linear-gradient(135deg,#7ba3d0,#2f5f92); color:#fff;}
+.mvv-num{font-family:'Space Grotesk',sans-serif; font-size:32px; font-weight:700; color:rgba(255,255,255,.12);}
+.mvv-card h3{color:#fff; font-size:19px; margin:0 0 10px;}
+.mvv-card p{color:rgba(255,255,255,.72); font-size:14.5px; line-height:1.65; margin:0;}
+.mvv-values{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px;}
+.mvv-values li{display:flex; align-items:center; gap:12px; padding:16px; border-radius:14px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.09); font-weight:600; font-size:14.5px; color:#fff; line-height:1.3; transition:background .2s ease, border-color .2s ease;}
+.mvv-values li:hover{background:rgba(123,163,208,.12); border-color:rgba(123,163,208,.45);}
+.mvv-value-icon{flex:none; width:38px; height:38px; border-radius:10px; display:grid; place-items:center; background:rgba(123,163,208,.16); color:#9fc0e4;}
+.mvv-tagline{text-align:center; margin:52px auto 0; font-family:var(--serif,serif); font-style:italic; font-size:clamp(18px,2vw,24px); color:#cfe0f3;}
+@media (max-width:1000px){
+  .mvv-mission{grid-template-columns:1fr;}
+  .mvv-values{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:640px){
+  .mvv-vision{grid-template-columns:1fr; padding:24px 20px; gap:16px;}
+  .mvv-year{border-left:0; border-top:1px solid rgba(255,255,255,.2); text-align:left; padding:14px 0 0; display:flex; align-items:baseline; gap:10px;}
+  .mvv-year strong{font-size:34px;}
+  .mvv-values{grid-template-columns:1fr; gap:10px;}
+  .mvv-values li{padding:12px 14px;}
+  .mvv-sub{margin:36px 0 16px;}
+}

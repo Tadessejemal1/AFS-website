@@ -21,6 +21,87 @@ export const Route = createFileRoute("/about")({
 
 const PILLARS = ["01", "02", "03", "04", "05", "06"] as const;
 
+const MISSION = [
+  { n: "1", icon: "users" },
+  { n: "2", icon: "search" },
+  { n: "3", icon: "truck" },
+] as const;
+const VALUES = [
+  { n: "1", icon: "eye" },
+  { n: "2", icon: "heart" },
+  { n: "3", icon: "tool" },
+  { n: "4", icon: "trend" },
+  { n: "5", icon: "award" },
+  { n: "6", icon: "shield" },
+  { n: "7", icon: "users" },
+  { n: "8", icon: "gauge" },
+] as const;
+
+/** Vision, Mission & Core Values (content from the AFS Canva sheet). */
+function MvvSection() {
+  const { t } = useSite();
+  return (
+    <section className="section mvv" id="mission">
+      <div className="wrap">
+        <div className="mvv-head">
+          <span className="label">{t("mvv.label")}</span>
+          <h2>
+            {t("mvv.h2a")} <b>{t("mvv.h2b")}</b>
+          </h2>
+        </div>
+
+        <article className="mvv-vision">
+          <div className="mvv-vision-icon">
+            <Icon name="eye" size={28} />
+          </div>
+          <div className="mvv-vision-body">
+            <span className="mvv-kicker">{t("about.mvv.vision")}</span>
+            <p>{t("about.mvv.visionP")}</p>
+          </div>
+          <div className="mvv-year" aria-label={t("mvv.yearLabel")}>
+            <strong>2032</strong>
+            <span>{t("mvv.yearLabel")}</span>
+          </div>
+        </article>
+
+        <div className="mvv-sub">
+          <span className="mvv-kicker">{t("about.mvv.mission")}</span>
+        </div>
+        <div className="mvv-mission">
+          {MISSION.map((m) => (
+            <article className="mvv-card" key={m.n}>
+              <div className="mvv-card-top">
+                <span className="mvv-card-icon">
+                  <Icon name={m.icon} size={24} />
+                </span>
+                <span className="mvv-num">0{m.n}</span>
+              </div>
+              <h3>{t(`mvv.m${m.n}.t`)}</h3>
+              <p>{t(`mvv.m${m.n}.p`)}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="mvv-sub">
+          <span className="mvv-kicker">{t("about.mvv.values")}</span>
+        </div>
+        <ul className="mvv-values">
+          {VALUES.map((v) => (
+            <li key={v.n}>
+              <span className="mvv-value-icon">
+                <Icon name={v.icon} size={20} />
+              </span>
+              {t(`mvv.v${v.n}`)}
+            </li>
+          ))}
+        </ul>
+
+        <p className="mvv-tagline">“{t("mvv.tagline")}”</p>
+      </div>
+    </section>
+  );
+}
+
 const ORG_DEPTS = [
   { n: "1", icon: "tool" },
   { n: "2", icon: "layers" },
@@ -169,7 +250,7 @@ function AboutPage() {
       />
 
       <section className="section">
-        <div className="wrap two-col">
+        <div className="wrap two-col story-solo">
           <div>
             <span className="label blue">{t("about.story.label")}</span>
             <h3>{t("about.story.h3")}</h3>
@@ -188,20 +269,10 @@ function AboutPage() {
               {t("about.story.p3b")}
             </p>
           </div>
-          <div>
-            <span className="label blue">{t("about.mvv.mission")}</span>
-            <p style={{ color: "var(--ink)", fontSize: 16, marginBottom: 28 }}>
-              {t("about.mvv.missionP")}
-            </p>
-            <span className="label blue">{t("about.mvv.vision")}</span>
-            <p style={{ color: "var(--ink)", fontSize: 16, marginBottom: 28 }}>
-              {t("about.mvv.visionP")}
-            </p>
-            <span className="label blue">{t("about.mvv.values")}</span>
-            <p style={{ fontSize: 14.5 }}>{t("about.mvv.valuesP")}</p>
-          </div>
         </div>
       </section>
+
+      <MvvSection />
 
       <section className="section off">
         <div className="wrap">

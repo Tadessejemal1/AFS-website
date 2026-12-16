@@ -201,12 +201,34 @@ const EN: Dict = {
   "about.story.p3a": "80% of company shares",
   "about.story.p3b":
     " are held by Ato Zelalem Lemi, leading a full modernization program across governance, talent, and technology.",
+  "mvv.label": "Who we are",
+  "mvv.h2a": "Vision, Mission &",
+  "mvv.h2b": "Core Values.",
+  "mvv.yearLabel": "Target year (G.C.)",
+  "mvv.m1.t": "People & Technical Mastery",
+  "mvv.m1.p":
+    "Building a safe working environment equipped with standard tools and genuine spare parts, staffed by certified technicians with ongoing training — ensuring reliable, first-time-fix repairs.",
+  "mvv.m2.t": "Digital Fleet Intelligence",
+  "mvv.m2.p":
+    "Using computerized diagnostics, EV maintenance, vehicle maintenance records, live data history and fleet performance monitoring to prevent faults, cut operating costs and reduce downtime.",
+  "mvv.m3.t": "Mobility & Customer Support",
+  "mvv.m3.p":
+    "Delivering accessible, responsive mobility support through roadside assistance, towing, mobile repair, vehicle recovery and other integrated automotive solutions across Ethiopia.",
+  "mvv.v1": "Integrity & Transparency",
+  "mvv.v2": "Customer Commitment & Trust",
+  "mvv.v3": "Technical Excellence",
+  "mvv.v4": "Continuous Improvement",
+  "mvv.v5": "Quality & Reliability",
+  "mvv.v6": "Safety First",
+  "mvv.v7": "Teamwork",
+  "mvv.v8": "Operational Efficiency",
+  "mvv.tagline": "Driven by Excellence – Committed to Service",
   "about.mvv.mission": "Mission",
   "about.mvv.missionP":
     "Deliver comprehensive automotive and fleet management solutions that enable clients to operate safely, efficiently, and cost-effectively.",
   "about.mvv.vision": "Vision",
   "about.mvv.visionP":
-    "Ethiopia's premier provider of integrated automotive, fleet management, and sustainable mobility solutions.",
+    "To become Ethiopia’s premier vehicle maintenance institution by 2032 G.C., recognized for providing integrated automotive, fleet management and sustainable maintenance solutions — driven by innovation, operational excellence, trusted partnerships and an unwavering commitment to customer success.",
   "about.mvv.values": "Core Values",
   "about.mvv.valuesP":
     "Integrity · Customer Focus · Excellence · Innovation · Professionalism · Safety · Teamwork · Accountability · Sustainability · Continuous Improvement",
@@ -716,11 +738,33 @@ const AM: Dict = {
     " በአዲስ አበባ ያንቀሳቅሳል፣ በተንቀሳቃሽ የአገልግሎት ክፍሎች የተደገፈ — ለመንግስት፣ ለተባበሩት መንግስታት፣ ለNGOs፣ ለዲፕሎማቲክ ተልእኮዎች እና ለግል ደንበኞች ያገለግላል።",
   "about.story.p3a": "80% የኩባንያ ድርሻ",
   "about.story.p3b": " በአቶ ዘላለም ለሚ ተይዟል፣ በአስተዳደር፣ በሙያ እና በቴክኖሎጂ ላይ ሙሉ የዘመናዊነት ፕሮግራም ይመራሉ።",
+  "mvv.label": "ማንነታችን",
+  "mvv.h2a": "ራዕይ፣ ተልዕኮ እና",
+  "mvv.h2b": "እሴቶች።",
+  "mvv.yearLabel": "የግብ ዓመት (2024 ዓ.ም.)",
+  "mvv.m1.t": "የሰው ኃይል እና የቴክኒክ ብቃት",
+  "mvv.m1.p":
+    "ደረጃውን የጠበቀ የስራ መሳሪያ፣ ኦሪጅናል መለዋወጫ እና ደህንነቱ የተጠበቀ የስራ ቦታ በማሟላት፣ ቀጣይነት ያለው ስልጠና ባላቸው ብቁ ባለሙያዎች አማካኝነት አስተማማኝ እና የተሟላ ጥገና ማከናወን።",
+  "mvv.m2.t": "ዲጂታል የተሽከርካሪ መረጃ እና ክትትል",
+  "mvv.m2.p":
+    "የኮምፒውተር ምርመራ፣ የኤሌክትሪክ ተሽከርካሪ ጥገና፣ የጥገና መዝገቦች፣ የተሽከርካሪ ቴክኒካል መረጃዎችን እና አፈጻጸም ክትትልን በማድረግ፤ ብልሽትን አስቀድሞ መከላከል፣ ወጪን መቀነስ እና የተሽከርካሪዎችን ዘለቄታዊ መፍትሄ መስጠት።",
+  "mvv.m3.t": "ተደራሽ መሆን",
+  "mvv.m3.p":
+    "በመላው ኢትዮጵያ የመንገድ ላይ ብልሽቶች እርዳታ፣ የመጎተት (ክሬን) አገልግሎት፣ የተንቀሳቃሽ ጥገና፣ የተሽከርካሪ አካላዊ ጥገና እና ሌሎች የተቀናጁ የአውቶሞቲቭ አገልግሎቶችን በማቅረብ ፈጣን እና ተደራሽ የሆነ ድጋፍ መስጠት።",
+  "mvv.v1": "ታማኝነት እና ግልጽነት",
+  "mvv.v2": "ቁርጠኝነት እና አመኔታ",
+  "mvv.v3": "የቴክኒክ ልህቀት",
+  "mvv.v4": "ቀጣይነት ያለው እድገት እና መሻሻል",
+  "mvv.v5": "ጥራት እና አስተማማኝነት",
+  "mvv.v6": "ለደህንነት ቅድሚያ መስጠት",
+  "mvv.v7": "በቡድን መስራት",
+  "mvv.v8": "የስራ ሂደት ቅልጥፍና",
+  "mvv.tagline": "በእውቀት የምንመራ – ለላቀ አገልግሎት ቁርጠኛ የሆንን",
   "about.mvv.mission": "ተልእኮ",
   "about.mvv.missionP":
     "ደንበኞች በደህና፣ በብቃት እና በወጪ ቆጣቢ ሁኔታ እንዲንቀሳቀሱ የሚያስችል የተሟላ የተሽከርካሪ እና የፍሊት አስተዳደር መፍትሔዎችን ማቅረብ።",
   "about.mvv.vision": "ራዕይ",
-  "about.mvv.visionP": "የኢትዮጵያ ቀዳሚ የተቀናጀ የተሽከርካሪ፣ የፍሊት አስተዳደር እና ዘላቂ ተንቀሳቃሽነት መፍትሔዎች አቅራቢ።",
+  "about.mvv.visionP": "በ2024 ዓ.ም. የተቀናጀ የአውቶሞቲቭ፣ የፍሊት አስተዳደር እና ዘላቂ የጥገና መፍትሄዎችን በማቅረብ፣ እንዲሁም በፈጠራ፣ በአሰራር ልህቀት፣ በታማኝ አጋርነት እና ለደንበኞች ስኬት ባለን ጽኑ ቁርጠኝነት የሚታወቅ፣ በኢትዮጵያ ቀዳሚ የተሽከርካሪ ጥገና ተቋም መሆን።",
   "about.mvv.values": "ዋና እሴቶች",
   "about.mvv.valuesP":
     "ታማኝነት · ደንበኛ ትኩረት · ብቃት · ፈጠራ · ሙያዊነት · ደህንነት · ቡድናዊነት · ተጠያቂነት · ዘላቂነት · ቀጣይ ማሻሻያ",
