@@ -215,7 +215,7 @@ function AboutPage() {
         className="ph-about"
       />
 
-      <section className="section">
+      <section className="section story-section">
         <div className="wrap two-col story-solo">
           <div>
             <span className="label blue">{t("about.story.label")}</span>

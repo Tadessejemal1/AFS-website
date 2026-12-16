@@ -4420,3 +4420,8 @@ body.dark .mvv-vision-text, body.dark .mvv-pillar p{color:rgba(242,236,217,.75);
 body.dark .mvv-pillar h3, body.dark .mvv-values li span{color:#f2ecd9;}
 body.dark .mvi .k{stroke:#dbe7f5;} body.dark .mvi .kf{fill:#dbe7f5;} body.dark .mvi .a{stroke:#7ba3d0;}
 body.dark .mvi .fs,body.dark .mvi .fs2,body.dark .mvi .soft{fill:rgba(123,163,208,.18);} body.dark .mvi .bg,body.dark .mvi .bgf,body.dark .mvi .nf{fill:#0b1533;}
+
+/* Tighter gap between Our Story and Vision (both white sections) */
+.story-section{padding-bottom:clamp(24px,3vw,40px);}
+.mvv{padding-top:clamp(28px,3.5vw,48px);}
+.mvv-title{margin-bottom:22px;}
