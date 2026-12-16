@@ -4,7 +4,7 @@ import { Icon } from "@/components/home/icons";
 import { media, photos } from "@/lib/afs-media";
 import { pageHead } from "@/lib/seo";
 import { useSite } from "@/lib/site-context";
-import { TEAM_MEMBERS, TEAM_PHOTO } from "@/lib/afs-team";
+import { TEAM_MEMBERS, TEAM_PHOTO, TEAM_CEREMONY } from "@/lib/afs-team";
 import organogram from "@/assets/afs-organogram.jpg";
 
 export const Route = createFileRoute("/about")({
@@ -113,6 +113,23 @@ function TeamSection() {
             />
             <figcaption>{t("about.team.photoCap")}</figcaption>
           </figure>
+        ) : null}
+        {TEAM_CEREMONY ? (
+          <div className="team-moment">
+            <figure className="team-moment-photo">
+              <img
+                src={TEAM_CEREMONY.src}
+                alt={t("about.team.cerAlt")}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <div className="team-moment-copy">
+              <span className="label blue">{t("about.team.cerLabel")}</span>
+              <h3>{t("about.team.cerH")}</h3>
+              <p>{t("about.team.cerP")}</p>
+            </div>
+          </div>
         ) : null}
         {TEAM_MEMBERS.length > 0 ? (
           <div className="team-grid">

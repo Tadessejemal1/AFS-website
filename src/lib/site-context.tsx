@@ -249,6 +249,11 @@ const EN: Dict = {
   "org.full": "View the full organogram (February 2026)",
   "about.team.label": "Our People",
   "about.team.photoCap": "Our workshop technicians at AFS, Gotera — Addis Ababa.",
+  "about.team.cerLabel": "Team culture",
+  "about.team.cerH": "One team. One goal.",
+  "about.team.cerP":
+    "Every celebration at AFS starts with a traditional coffee ceremony — technicians, supervisors and office staff around the same table. It is how we share news, welcome new colleagues and stay one team behind every vehicle we service.",
+  "about.team.cerAlt": "AFS staff sharing a traditional coffee ceremony at the Gotera office",
   "about.team.h2a": "The team behind",
   "about.team.h2b": "every job.",
   "about.team.p":
@@ -756,6 +761,11 @@ const AM: Dict = {
   "org.full": "ሙሉውን የአደረጃጀት ሰንጠረዥ ይመልከቱ (የካቲት 2026)",
   "about.team.label": "ሰራተኞቻችን",
   "about.team.photoCap": "የAFS አውደ ጥገና ቴክኒሻኖቻችን፣ ጎተራ — አዲስ አበባ።",
+  "about.team.cerLabel": "የቡድን ባህል",
+  "about.team.cerH": "አንድ ቡድን። አንድ ግብ።",
+  "about.team.cerP":
+    "በAFS እያንዳንዱ በዓል በባህላዊ የቡና ሥነ-ሥርዓት ይጀምራል — ቴክኒሻኖች፣ ተቆጣጣሪዎች እና የቢሮ ሰራተኞች በአንድ ጠረጴዛ ዙሪያ። ዜና የምንለዋወጥበት፣ አዳዲስ ባልደረቦችን የምንቀበልበት እና ከምናገለግለው እያንዳንዱ ተሽከርካሪ ጀርባ አንድ ቡድን ሆነን የምንቆምበት መንገድ ነው።",
+  "about.team.cerAlt": "የAFS ሰራተኞች በጎተራ ቢሮ ባህላዊ የቡና ሥነ-ሥርዓት ላይ",
   "about.team.h2a": "ከእያንዳንዱ ሥራ ጀርባ",
   "about.team.h2b": "ያለው ቡድን።",
   "about.team.p":

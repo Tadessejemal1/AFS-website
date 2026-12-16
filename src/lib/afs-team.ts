@@ -26,3 +26,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
 export const TEAM_PHOTO: { src: string } | null = {
   src: "/afs/staff/team-workshop-7e.webp",
 };
+
+/** Team-culture photo (coffee ceremony) shown under the group photo (null to hide). */
+export const TEAM_CEREMONY: { src: string } | null = {
+  src: "/afs/staff/team-ceremony.webp",
+};
