@@ -126,7 +126,7 @@ const SECTORS = [
     m1v: "15+",
     m2v: "< 24 hrs",
   },
-  { k: "s5", num: "05", image: null, icon: corpIcon, rev: false, m1v: "1,000+", m2v: "96%" },
+  { k: "s5", num: "05", image: null, icon: corpIcon, rev: false, m1v: "75,000+", m2v: "96%" },
   {
     k: "s6",
     num: "06",
@@ -269,7 +269,7 @@ function ClientsPage() {
               <div className="key">{t("ind.cap.s1")}</div>
             </div>
             <div className="cap-stat">
-              <div className="val">1,000+</div>
+              <div className="val">75,000+</div>
               <div className="key">{t("ind.cap.s2")}</div>
             </div>
             <div className="cap-stat">
