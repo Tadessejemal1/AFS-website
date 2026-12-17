@@ -9,6 +9,7 @@ import { SITE_EMAIL, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from "@/lib/site-conta
 import type { CSSProperties } from "react";
 import { CountUp, HeroVideo, useScrollFx, useTapToPause } from "@/components/home/motion";
 import { Icon } from "@/components/home/icons";
+import { QuoteSlider } from "@/components/home/QuoteSlider";
 
 const delay = (i: number, step = 80) => ({ "--fx-d": `${i * step}ms` }) as CSSProperties;
 
@@ -99,7 +100,7 @@ function HomePage() {
             [
               ["award", 25, "+", "years"],
               ["layers", 3000, "+ m²", "facility"],
-              ["truck", 1000, "+", "vehicles"],
+              ["truck", 75000, "+", "vehicles"],
               ["clock", null, "24/7", "support"],
             ] as const
           ).map(([icon, end, suffix, k]) => (
@@ -290,42 +291,7 @@ function HomePage() {
             {t("home.quotes.viewDocs")}
           </Link>
         </div>
-        <div className="di-voices-marquee" aria-label="Client testimonials">
-          <div className="di-voices-track">
-            {Array.from({ length: 2 }).map((_, g) => (
-              <div className="di-voices-group" aria-hidden={g === 1} key={g}>
-                {TESTIMONIALS.map((q) => {
-                  const initials = q.name
-                    .split(/\s+/)
-                    .map((w) => w.charAt(0))
-                    .join("")
-                    .slice(0, 2)
-                    .toUpperCase();
-                  return (
-                    <figure className="di-voice" key={`${g}-${q.id}`}>
-                      <div className="di-voice-head">
-                        <div className="di-voice-avatar" aria-hidden>
-                          {initials}
-                        </div>
-                        <figcaption className="di-voice-id">
-                          <span className="di-voice-name">{q.name}</span>
-                          <span className="di-voice-role">{q.role}</span>
-                          <span className="di-voice-org">{q.org}</span>
-                        </figcaption>
-                      </div>
-                      <blockquote className="di-voice-text">
-                        <span className="di-voice-mark" aria-hidden>
-                          “
-                        </span>
-                        {q.quote}
-                      </blockquote>
-                    </figure>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
-        </div>
+        <QuoteSlider items={TESTIMONIALS} />
       </section>
 
       {/* ============ Closing CTA + direct contact ============ */}
