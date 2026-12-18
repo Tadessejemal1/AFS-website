@@ -7,6 +7,7 @@ import { AWARD_DOCUMENTS, LEGAL_DOCUMENTS } from "@/lib/afs-legal";
 import { TESTIMONIALS } from "@/lib/afs-testimonials";
 import { useSite } from "@/lib/site-context";
 import { DocumentViewer, type ViewerDoc } from "@/components/DocumentViewer";
+import { AfsFrame } from "@/components/AfsFrame";
 
 export const Route = createFileRoute("/documents")({
   head: () =>
@@ -45,13 +46,15 @@ function DocCard({
         aria-label={`${viewLabel} — ${doc.title}`}
       >
         <div className="doc-thumb-frame">
-          <img
-            src={doc.thumb ?? doc.src}
-            alt=""
-            className="doc-thumb-img"
-            loading="lazy"
-            decoding="async"
-          />
+          <AfsFrame>
+            <img
+              src={doc.thumb ?? doc.src}
+              alt=""
+              className="doc-thumb-img"
+              loading="lazy"
+              decoding="async"
+            />
+          </AfsFrame>
           <span className="doc-thumb-cta">
             <svg
               viewBox="0 0 24 24"

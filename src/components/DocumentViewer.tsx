@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSite } from "@/lib/site-context";
+import { AfsFrame } from "@/components/AfsFrame";
 
 export type ViewerDoc = {
   id: string;
@@ -64,6 +65,7 @@ export function DocumentViewer({
   const [fitWidth, setFitWidth] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
+  const frameRef = useRef<HTMLSpanElement>(null);
 
   // Width of the image when it is fitted to the screen — zoom scales from this.
   const measureFit = useCallback(() => {
@@ -71,8 +73,20 @@ export function DocumentViewer({
     const stage = stageRef.current;
     if (!img || !stage || !img.naturalWidth) return;
     const cs = getComputedStyle(stage);
-    const availW = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const availH = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    // Room taken by the frame around the image (moulding + mat + plaque)
+    let extraW = 0;
+    let extraH = 0;
+    const frame = frameRef.current;
+    if (frame) {
+      const fr = frame.getBoundingClientRect();
+      const ir = img.getBoundingClientRect();
+      extraW = fr.width - ir.width;
+      extraH = fr.height - ir.height;
+    }
+    const availW =
+      stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - extraW;
+    const availH =
+      stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - extraH;
     const scale = Math.min(availW / img.naturalWidth, availH / img.naturalHeight, 1.6);
     setFitWidth(Math.round(img.naturalWidth * scale));
   }, []);
@@ -222,20 +236,22 @@ export function DocumentViewer({
         onClick={(e) => e.target === e.currentTarget && onClose()}
       >
         {!loaded && <div className="dv-spinner" aria-hidden />}
-        <img
-          key={doc.src}
-          src={doc.src}
-          alt={doc.alt}
-          className={`dv-img${loaded ? " is-loaded" : ""}`}
-          ref={imgRef}
-          style={fitWidth ? { width: `${Math.round(fitWidth * zoom)}px` } : undefined}
-          onLoad={() => {
-            measureFit();
-            setLoaded(true);
-          }}
-          onClick={() => setZoom((z) => (z > 1 ? 1 : 2))}
-          draggable={false}
-        />
+        <AfsFrame size="large" frameRef={frameRef}>
+          <img
+            key={doc.src}
+            src={doc.src}
+            alt={doc.alt}
+            className={`dv-img${loaded ? " is-loaded" : ""}`}
+            ref={imgRef}
+            style={fitWidth ? { width: `${Math.round(fitWidth * zoom)}px` } : undefined}
+            onLoad={() => {
+              measureFit();
+              setLoaded(true);
+            }}
+            onClick={() => setZoom((z) => (z > 1 ? 1 : 2))}
+            draggable={false}
+          />
+        </AfsFrame>
       </div>
 
       {docs.length > 1 && (

@@ -4488,3 +4488,85 @@ body.dark .di-cta-img h2{color:#fff !important; text-shadow:none;} body.dark .di
 body.dark .di-cta-img .di-cc-item{background:rgba(255,255,255,.08); color:#fff; border-color:rgba(255,255,255,.15);}
 body.dark .di-cta-img .di-cc-item strong{color:#fff;}
 body.dark .di-cta-img .di-btn-ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.5);}
+
+/* ---------- Legal & Certification: AFS certificate frame ---------- */
+.doc-thumb-frame{
+  container-type:size; padding:22px 22px 18px;
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 30%, #ffffff 0%, rgba(255,255,255,0) 70%),
+    linear-gradient(180deg,#eef2f7 0%,#dde5ef 100%);
+}
+.afs-frame{
+  --m:12px; --mb:22px; --mat:12px;
+  position:relative; display:inline-flex; flex-direction:column; line-height:0;
+  padding:var(--m) var(--m) var(--mb);
+  /* moulding in the AFS logo blue */
+  background:linear-gradient(135deg,#2c66b5 0%,#0a3d82 24%,#062a5c 50%,#0a3d82 76%,#2459a3 100%);
+  box-shadow:
+    inset 1px 1px 0 rgba(255,255,255,.4),
+    inset -1px -1px 0 rgba(0,0,0,.5),
+    0 1px 1px rgba(5,12,30,.35),
+    0 4px 8px -2px rgba(5,12,30,.35),
+    0 22px 40px -16px rgba(5,12,30,.6);
+  transition:transform .35s ease, box-shadow .35s ease;
+}
+.afs-frame::before{ /* bevel light */
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.25), rgba(255,255,255,0) var(--m)),
+    linear-gradient(90deg, rgba(255,255,255,.15), rgba(255,255,255,0) var(--m)),
+    linear-gradient(0deg, rgba(0,0,0,.42), rgba(0,0,0,0) var(--mb)),
+    linear-gradient(270deg, rgba(0,0,0,.3), rgba(0,0,0,0) var(--m));
+}
+.afs-frame::after{ /* gold lip */
+  content:""; position:absolute; pointer-events:none;
+  top:calc(var(--m) - 3px); left:calc(var(--m) - 3px); right:calc(var(--m) - 3px); bottom:calc(var(--mb) - 3px);
+  border:3px solid transparent;
+  border-image:linear-gradient(135deg,#f3dc8c 0%,#b8892f 30%,#f6e3a1 52%,#9c7224 75%,#e9cd7a 100%) 1;
+  box-shadow:0 0 0 1px rgba(0,0,0,.3);
+}
+.afs-frame-mat{
+  position:relative; z-index:1; display:block; padding:var(--mat);
+  background:linear-gradient(180deg,#fdfbf4,#f6f1e3);
+  box-shadow:inset 2px 2px 5px rgba(20,25,40,.28), inset -1px -1px 2px rgba(255,255,255,.6);
+}
+.afs-frame-mat > img{
+  display:block; background:#fff;
+  box-shadow:0 0 0 1px #e7dfc8, 0 0 0 3px #fff, 0 0 0 4px rgba(120,100,60,.25), 1px 1px 3px 3px rgba(0,0,0,.08);
+}
+/* engraved AFS plaque on the bottom rail */
+.afs-plaque{
+  position:absolute; z-index:2; left:50%; bottom:calc(var(--mb) / 2); transform:translate(-50%,50%);
+  display:inline-flex; align-items:center; gap:4px; line-height:1; white-space:nowrap;
+  padding:2px 7px; border-radius:2px;
+  background:linear-gradient(180deg,#f6e3a1 0%,#d6b35a 45%,#b88b2f 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 1px 2px rgba(0,0,0,.45);
+  color:#0a3d82; font-size:8px; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+}
+.afs-plaque img{width:11px; height:11px; display:block;}
+/* card size */
+.doc-thumb-img{
+  padding:0; border:0; outline:0; border-image:none; transform:none; transition:none;
+  width:auto; height:auto; object-fit:contain;
+  max-width:calc(100cqw - 48px); max-height:calc(100cqh - 58px);
+}
+.doc-card:hover .doc-thumb-img{transform:none; box-shadow:0 0 0 1px #e7dfc8, 0 0 0 3px #fff, 0 0 0 4px rgba(120,100,60,.25), 1px 1px 3px 3px rgba(0,0,0,.08);}
+.doc-card:hover .afs-frame{transform:translateY(-4px); box-shadow:inset 1px 1px 0 rgba(255,255,255,.4), inset -1px -1px 0 rgba(0,0,0,.5), 0 2px 2px rgba(5,12,30,.35), 0 8px 14px -4px rgba(5,12,30,.35), 0 32px 50px -18px rgba(5,12,30,.65);}
+/* full-size viewer */
+.afs-frame-large{--m:22px; --mb:42px; --mat:24px; margin:auto; flex-shrink:0;
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.4), inset -1px -1px 0 rgba(0,0,0,.5), 0 40px 90px -20px rgba(0,0,0,.85);}
+.afs-frame-large::after{border-width:4px;}
+.afs-frame-large .afs-plaque{font-size:12px; gap:7px; padding:5px 14px; letter-spacing:.16em;}
+.afs-frame-large .afs-plaque img{width:16px; height:16px;}
+.afs-frame-large .dv-img{margin:0; box-shadow:0 0 0 1px #e7dfc8, 0 0 0 4px #fff, 0 0 0 5px rgba(120,100,60,.25);}
+@media (max-width:640px){
+  .afs-frame{--m:10px; --mb:18px; --mat:9px;}
+  .doc-thumb-img{max-width:calc(100cqw - 38px); max-height:calc(100cqh - 46px);}
+  .afs-frame-large{--m:12px; --mb:26px; --mat:12px;}
+  .afs-frame-large .afs-plaque{font-size:9px; padding:3px 9px;}
+}
+body.dark .doc-thumb-frame{background:linear-gradient(180deg,#16233f,#101a31);}
+/* View-document chip: centre of the certificate on hover, never over the AFS plaque */
+.doc-thumb-cta{top:50%; bottom:auto; z-index:3; opacity:0; transform:translate(-50%,-40%);}
+.doc-card:hover .doc-thumb-cta, .doc-thumb-btn:focus-visible .doc-thumb-cta{opacity:1; transform:translate(-50%,-50%);}
+@media (hover:none){ .doc-thumb-cta{display:none;} }
